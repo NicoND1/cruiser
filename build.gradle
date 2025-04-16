@@ -37,6 +37,7 @@ dependencies {
     compileOnly("io.micronaut:micronaut-http-client")
     compileOnly("io.micronaut.openapi:micronaut-openapi-annotations")
     compileOnly("org.projectlombok:lombok")
+    compileOnly("org.jetbrains:annotations:24.0.1")
     runtimeOnly("org.apache.logging.log4j:log4j-core")
     runtimeOnly("org.apache.logging.log4j:log4j-slf4j-impl")
     runtimeOnly("org.yaml:snakeyaml")

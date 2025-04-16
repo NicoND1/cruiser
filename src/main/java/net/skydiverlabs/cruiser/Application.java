@@ -1,4 +1,4 @@
-package net.skydiverlabs;
+package net.skydiverlabs.cruiser;
 
 import io.micronaut.runtime.Micronaut;
 import io.swagger.v3.oas.annotations.*;
