@@ -49,7 +49,7 @@ dependencies {
 
 
 application {
-    mainClass = "net.skydiverlabs.Application"
+    mainClass = "net.skydiverlabs.cruiser.Application"
 }
 java {
     sourceCompatibility = JavaVersion.toVersion("21")
