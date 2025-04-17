@@ -8,5 +8,5 @@ import java.util.UUID;
  * @author Nico_ND1
  */
 public interface Identifiable {
-    @NotNull UUID id();
+    @NotNull UUID getId();
 }

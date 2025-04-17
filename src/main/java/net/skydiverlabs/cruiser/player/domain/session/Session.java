@@ -9,13 +9,13 @@ import org.jetbrains.annotations.NotNull;
  * @author Nico_ND1
  */
 public interface Session extends Identifiable {
-    @NotNull Player player();
+    @NotNull Player getPlayer();
 
-    @NotNull MirrorConnection mirrorConnection();
+    @NotNull MirrorConnection getMirrorConnection();
 
-    @NotNull String token();
+    @NotNull String getToken();
 
-    @NotNull State state();
+    @NotNull State getState();
 
     enum State {
         INITIATED,

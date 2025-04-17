@@ -7,5 +7,5 @@ import org.jetbrains.annotations.NotNull;
  * @author Nico_ND1
  */
 public interface Player extends Identifiable {
-    @NotNull String name();
+    @NotNull String getName();
 }

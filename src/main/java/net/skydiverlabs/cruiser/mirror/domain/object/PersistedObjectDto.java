@@ -1,15 +1,17 @@
 package net.skydiverlabs.cruiser.mirror.domain.object;
 
-import org.jetbrains.annotations.NotNull;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.util.UUID;
 
 /**
  * @author Nico_ND1
  */
-public record PersistedObjectDto(
-    @NotNull UUID id,
-    @NotNull String type,
-    @NotNull Transform transform
-) implements PersistedObject {
+@Data
+@NoArgsConstructor
+public class PersistedObjectDto implements PersistedObject {
+    private UUID id;
+    private String type;
+    private Transform transform;
 }

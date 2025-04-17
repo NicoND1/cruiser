@@ -7,9 +7,9 @@ import org.jetbrains.annotations.NotNull;
  * @author Nico_ND1
  */
 public interface InventoryItem extends Identifiable {
-    @NotNull String type(); // TODO: use Unity ServiceLocator(?)
+    @NotNull String getType(); // TODO: use Unity ServiceLocator(?)
 
-    int amount();
+    int getAmount();
 
     // TODO: custom data
 }

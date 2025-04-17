@@ -1,13 +1,15 @@
 package net.skydiverlabs.cruiser.mirror.domain.object;
 
-import org.jetbrains.annotations.NotNull;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
 /**
  * @author Nico_ND1
  */
-public record Transform(
-    @NotNull Vector3D position,
-    @NotNull Quaternion rotation,
-    @NotNull Vector3D scale
-) {
+@Data
+@NoArgsConstructor
+public class Transform {
+    private Vector3D position;
+    private Quaternion rotation;
+    private Vector3D scale;
 }

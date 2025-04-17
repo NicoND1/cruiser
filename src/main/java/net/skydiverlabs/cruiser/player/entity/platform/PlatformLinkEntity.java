@@ -1,17 +1,17 @@
 package net.skydiverlabs.cruiser.player.entity.platform;
 
-import net.skydiverlabs.cruiser.player.domain.platform.PlatformLink;
-import net.skydiverlabs.cruiser.player.entity.PlayerEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import lombok.experimental.Accessors;
+import net.skydiverlabs.cruiser.player.domain.platform.PlatformLink;
+import net.skydiverlabs.cruiser.player.entity.PlayerEntity;
 
 import java.util.UUID;
 
@@ -22,10 +22,9 @@ import java.util.UUID;
 @Table
 @Data
 @NoArgsConstructor
-@Accessors(fluent = true)
 public class PlatformLinkEntity implements PlatformLink {
     @Id
-    @GeneratedValue
+    @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
     @OneToOne

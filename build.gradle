@@ -14,6 +14,7 @@ repositories {
 
 dependencies {
     annotationProcessor("org.projectlombok:lombok")
+    compileOnly("org.projectlombok:lombok")
     annotationProcessor("io.micronaut.data:micronaut-data-processor")
     annotationProcessor("io.micronaut:micronaut-http-validation")
     annotationProcessor("io.micronaut.openapi:micronaut-openapi")
@@ -33,10 +34,10 @@ dependencies {
     implementation("io.vertx:vertx-pg-client")
     implementation("jakarta.annotation:jakarta.annotation-api")
     implementation("org.apache.logging.log4j:log4j-api")
+    implementation("com.google.guava:guava:31.1-jre")
     implementation platform("org.apache.logging.log4j:log4j-bom:2.24.2")
     compileOnly("io.micronaut:micronaut-http-client")
     compileOnly("io.micronaut.openapi:micronaut-openapi-annotations")
-    compileOnly("org.projectlombok:lombok")
     compileOnly("org.jetbrains:annotations:24.0.1")
     runtimeOnly("org.apache.logging.log4j:log4j-core")
     runtimeOnly("org.apache.logging.log4j:log4j-slf4j-impl")
@@ -80,7 +81,7 @@ micronaut {
         deduceEnvironment = true
         optimizeNetty = true
         replaceLogbackXml = true
-        configurationProperties.put("micronaut.security.jwks.enabled","false")
+        configurationProperties.put("micronaut.security.jwks.enabled", "false")
     }
 }
 

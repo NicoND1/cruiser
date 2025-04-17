@@ -10,13 +10,13 @@ import java.util.Optional;
  * @author Nico_ND1
  */
 public interface Inventory extends Identifiable {
-    int maxSize();
+    int getMaxSize();
 
-    @NotNull Collection<InventorySlot> slots();
+    @NotNull Collection<InventorySlot> getSlots();
 
-    default @NotNull Optional<InventorySlot> slot(int index) {
-        return slots().stream()
-            .filter(s -> s.index() == index)
+    default @NotNull Optional<InventorySlot> getSlot(int index) {
+        return getSlots().stream()
+            .filter(s -> s.getIndex() == index)
             .findFirst();
     }
 }

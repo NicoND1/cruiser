@@ -1,15 +1,37 @@
 package net.skydiverlabs.cruiser.inventory.domain;
 
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.UUID;
 
 /**
  * @author Nico_ND1
  */
-public record InventoryItemDto(
-    @NotNull UUID id,
-    @NotNull String type,
-    int amount
-) implements InventoryItem {
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+public class InventoryItemDto implements InventoryItem {
+    private UUID id;
+    private String type;
+    private int amount;
+
+    public static @Nullable InventoryItemDto ofNullable(@Nullable InventoryItem item) {
+        if (item == null) {
+            return null;
+        }
+
+        return new InventoryItemDto(
+            item.getId(),
+            item.getType(),
+            item.getAmount()
+        );
+    }
+
+    public static @NotNull InventoryItemDto of(@NotNull InventoryItem item) {
+        return ofNullable(item);
+    }
 }

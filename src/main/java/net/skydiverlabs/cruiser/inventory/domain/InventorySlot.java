@@ -7,7 +7,7 @@ import org.jetbrains.annotations.Nullable;
  * @author Nico_ND1
  */
 public interface InventorySlot extends Identifiable {
-    int index();
+    int getIndex();
 
-    @Nullable InventoryItem item();
+    @Nullable InventoryItem getItem();
 }

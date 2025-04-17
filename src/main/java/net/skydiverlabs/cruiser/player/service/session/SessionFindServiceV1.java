@@ -27,6 +27,6 @@ public class SessionFindServiceV1 implements SessionFindService {
 
     @Override
     public @NotNull Optional<SessionEntity> findSession(@NotNull Player player) {
-        return this.sessionRepository.findByPlayer_Id(player.id());
+        return this.sessionRepository.findByPlayer_Id(player.getId());
     }
 }

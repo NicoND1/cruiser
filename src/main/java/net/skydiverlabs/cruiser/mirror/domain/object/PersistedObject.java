@@ -7,9 +7,9 @@ import org.jetbrains.annotations.NotNull;
  * @author Nico_ND1
  */
 public interface PersistedObject extends Identifiable {
-    @NotNull String type();
+    @NotNull String getType();
 
-    @NotNull Transform transform();
+    @NotNull Transform getTransform();
 
     // TODO: custom data
 }
