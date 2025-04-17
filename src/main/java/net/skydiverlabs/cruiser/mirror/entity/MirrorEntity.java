@@ -6,7 +6,6 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
-import lombok.Data;
 import lombok.NoArgsConstructor;
 import net.skydiverlabs.cruiser.mirror.domain.Mirror;
 import net.skydiverlabs.cruiser.player.domain.Player;
@@ -21,7 +20,6 @@ import java.util.UUID;
  */
 @Entity
 @Table
-@Data
 @NoArgsConstructor
 public class MirrorEntity implements Mirror {
     @Id
@@ -36,6 +34,26 @@ public class MirrorEntity implements Mirror {
 
     @Column(nullable = false)
     private Date lastUpdate;
+
+    @Override
+    public @NotNull UUID getId() {
+        return this.id;
+    }
+
+    @Override
+    public @NotNull String getHost() {
+        return this.host;
+    }
+
+    @Override
+    public int getPort() {
+        return this.port;
+    }
+
+    @Override
+    public @NotNull Date getLastUpdate() {
+        return this.lastUpdate;
+    }
 
     @Override
     public @NotNull Collection<Player> getPlayers() {

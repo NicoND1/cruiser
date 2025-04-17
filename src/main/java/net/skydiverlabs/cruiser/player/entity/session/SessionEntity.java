@@ -8,11 +8,11 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
-import lombok.Data;
 import lombok.NoArgsConstructor;
 import net.skydiverlabs.cruiser.mirror.domain.MirrorConnectionDto;
 import net.skydiverlabs.cruiser.player.domain.session.Session;
 import net.skydiverlabs.cruiser.player.entity.PlayerEntity;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.UUID;
 
@@ -21,7 +21,6 @@ import java.util.UUID;
  */
 @Entity
 @Table
-@Data
 @NoArgsConstructor
 public class SessionEntity implements Session {
     @Id
@@ -40,4 +39,29 @@ public class SessionEntity implements Session {
 
     @Column(nullable = false)
     private State state;
+
+    @Override
+    public @NotNull UUID getId() {
+        return this.id;
+    }
+
+    @Override
+    public @NotNull PlayerEntity getPlayer() {
+        return this.player;
+    }
+
+    @Override
+    public @NotNull MirrorConnectionDto getMirrorConnection() {
+        return this.mirrorConnection;
+    }
+
+    @Override
+    public @NotNull String getToken() {
+        return this.token;
+    }
+
+    @Override
+    public @NotNull State getState() {
+        return this.state;
+    }
 }

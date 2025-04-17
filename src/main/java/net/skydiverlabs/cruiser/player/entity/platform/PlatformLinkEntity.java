@@ -8,10 +8,10 @@ import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
-import lombok.Data;
 import lombok.NoArgsConstructor;
 import net.skydiverlabs.cruiser.player.domain.platform.PlatformLink;
 import net.skydiverlabs.cruiser.player.entity.PlayerEntity;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.UUID;
 
@@ -20,7 +20,6 @@ import java.util.UUID;
  */
 @Entity
 @Table
-@Data
 @NoArgsConstructor
 public class PlatformLinkEntity implements PlatformLink {
     @Id
@@ -35,4 +34,19 @@ public class PlatformLinkEntity implements PlatformLink {
 
     @Column(nullable = false)
     private String identifier;
+
+    @Override
+    public @NotNull UUID getId() {
+        return this.id;
+    }
+
+    @Override
+    public @NotNull PlatformEntity getPlatform() {
+        return this.platform;
+    }
+
+    @Override
+    public @NotNull String getIdentifier() {
+        return this.identifier;
+    }
 }

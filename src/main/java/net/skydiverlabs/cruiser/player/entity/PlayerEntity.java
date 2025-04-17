@@ -6,9 +6,9 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
-import lombok.Data;
 import lombok.NoArgsConstructor;
 import net.skydiverlabs.cruiser.player.domain.Player;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.UUID;
 
@@ -17,7 +17,6 @@ import java.util.UUID;
  */
 @Entity
 @Table
-@Data
 @NoArgsConstructor
 public class PlayerEntity implements Player {
     @Id
@@ -26,4 +25,14 @@ public class PlayerEntity implements Player {
 
     @Column(nullable = false)
     private String name;
+
+    @Override
+    public @NotNull UUID getId() {
+        return this.id;
+    }
+
+    @Override
+    public @NotNull String getName() {
+        return this.name;
+    }
 }

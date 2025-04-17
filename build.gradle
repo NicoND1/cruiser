@@ -15,6 +15,7 @@ repositories {
 dependencies {
     annotationProcessor("org.projectlombok:lombok")
     compileOnly("org.projectlombok:lombok")
+
     annotationProcessor("io.micronaut.data:micronaut-data-processor")
     annotationProcessor("io.micronaut:micronaut-http-validation")
     annotationProcessor("io.micronaut.openapi:micronaut-openapi")
@@ -25,12 +26,12 @@ dependencies {
     implementation("io.micronaut:micronaut-aop")
     implementation("io.micronaut:micronaut-jackson-databind")
     implementation("io.micronaut.cache:micronaut-cache-caffeine")
-    implementation("io.micronaut.data:micronaut-data-hibernate-reactive")
+    implementation("io.micronaut.data:micronaut-data-hibernate-jpa")
     implementation("io.micronaut.reactor:micronaut-reactor")
     implementation("io.micronaut.security:micronaut-security")
     implementation("io.micronaut.security:micronaut-security-jwt")
     implementation("io.micronaut.serde:micronaut-serde-jackson")
-    implementation("io.micronaut.sql:micronaut-hibernate-reactive")
+    implementation("io.micronaut.sql:micronaut-hibernate-jpa")
     implementation("io.vertx:vertx-pg-client")
     implementation("jakarta.annotation:jakarta.annotation-api")
     implementation("org.apache.logging.log4j:log4j-api")
@@ -43,9 +44,11 @@ dependencies {
     runtimeOnly("org.apache.logging.log4j:log4j-slf4j-impl")
     runtimeOnly("org.yaml:snakeyaml")
     testImplementation("io.micronaut:micronaut-http-client")
-    testResourcesService("org.postgresql:postgresql")
+    //testResourcesService("org.postgresql:postgresql")
     aotPlugins platform("io.micronaut.platform:micronaut-platform:4.8.0")
     aotPlugins("io.micronaut.security:micronaut-security-aot")
+
+    testRuntimeOnly("com.h2database:h2")
 }
 
 
@@ -68,7 +71,8 @@ micronaut {
         annotations("net.skydiverlabs.*")
     }
     testResources {
-        additionalModules.add("hibernate-reactive-postgresql")
+        enabled = false
+        //additionalModules.add("hibernate-reactive-postgresql")
     }
     aot {
         // Please review carefully the optimizations enabled below
@@ -80,14 +84,14 @@ micronaut {
         optimizeClassLoading = true
         deduceEnvironment = true
         optimizeNetty = true
-        replaceLogbackXml = true
+        //replaceLogbackXml = true -> breaks build
         configurationProperties.put("micronaut.security.jwks.enabled", "false")
     }
 }
 
 
-tasks.named("dockerfileNative") {
+/*tasks.named("dockerfileNative") {
     jdkVersion = "21"
-}
+}*/
 
 

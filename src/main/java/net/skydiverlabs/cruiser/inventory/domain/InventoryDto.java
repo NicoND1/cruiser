@@ -20,6 +20,13 @@ public class InventoryDto implements Inventory {
     private int maxSize;
     private Collection<InventorySlotDto> slots;
 
+    @Override
+    public @NotNull Collection<InventorySlot> getSlots() {
+        return this.slots.stream()
+            .map(InventorySlot.class::cast)
+            .toList();
+    }
+
     public static @Nullable InventoryDto ofNullable(@Nullable Inventory inventory) {
         if (inventory == null) {
             return null;
