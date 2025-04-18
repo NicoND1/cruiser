@@ -4,7 +4,7 @@ import io.micronaut.http.HttpResponse;
 import jakarta.inject.Inject;
 import jakarta.inject.Singleton;
 import jakarta.persistence.EntityNotFoundException;
-import net.skydiverlabs.cruiser.domain.AbstractController;
+import net.skydiverlabs.cruiser.controller.AbstractController;
 import net.skydiverlabs.cruiser.player.domain.session.Session;
 import net.skydiverlabs.cruiser.player.domain.session.SessionDto;
 import net.skydiverlabs.cruiser.player.entity.PlayerEntity;

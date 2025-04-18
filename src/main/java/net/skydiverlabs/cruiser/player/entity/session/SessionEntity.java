@@ -13,6 +13,9 @@ import lombok.Setter;
 import net.skydiverlabs.cruiser.mirror.domain.MirrorConnectionDto;
 import net.skydiverlabs.cruiser.player.domain.session.Session;
 import net.skydiverlabs.cruiser.player.entity.PlayerEntity;
+import org.hibernate.annotations.Filter;
+import org.hibernate.annotations.FilterDef;
+import org.hibernate.annotations.ParamDef;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.UUID;
@@ -22,6 +25,8 @@ import java.util.UUID;
  */
 @Entity
 @Table
+@FilterDef(name="activeFilter", parameters = @ParamDef(name = "isActive", type=Boolean.class))
+@Filter(name="activeFilter", condition = "state = 'INITIATED' OR state = 'CONNECTED'")
 @Setter
 @NoArgsConstructor
 public class SessionEntity implements Session {
@@ -41,6 +46,9 @@ public class SessionEntity implements Session {
 
     @Column(nullable = false)
     private State state;
+
+    @Column(nullable = false)
+    private boolean active; // TODO: use? (especially because of filters)
 
     @Override
     public @NotNull UUID getId() {

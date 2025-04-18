@@ -15,5 +15,6 @@ public interface SessionFindService {
 
     @NotNull Optional<SessionEntity> findSession(@NotNull Player player);
 
+    // TODO: only valid sessions? maybe only in session [entity]?
     @NotNull Optional<SessionEntity> findSession(@NotNull String sessionToken);
 }

@@ -23,9 +23,7 @@ import java.util.UUID;
 public interface PlayerControllerV1 {
     @Get("/{id}")
     @Operation(summary = "Finds a player by ID")
-    @ApiResponse(
-        content = @Content(mediaType = "application/json", schema = @Schema(implementation = PlayerDto.class))
-    )
+    @ApiResponse(content = @Content(mediaType = "application/json", schema = @Schema(implementation = PlayerDto.class)))
     @ApiResponse(
         responseCode = "404",
         description = "Player not found"
@@ -36,9 +34,7 @@ public interface PlayerControllerV1 {
 
     @Post
     @Operation(summary = "Creates a new player")
-    @ApiResponse(
-        content = @Content(mediaType = "application/json", schema = @Schema(implementation = PlayerDto.class))
-    )
+    @ApiResponse(content = @Content(mediaType = "application/json", schema = @Schema(implementation = PlayerDto.class)))
     @ApiResponse(
         responseCode = "409",
         description = "Player name already exists"

@@ -23,9 +23,7 @@ import java.util.UUID;
 public interface SessionControllerV1 {
     @Get("/{id}")
     @Operation(summary = "Finds a session by ID")
-    @ApiResponse(
-        content = @Content(mediaType = "application/json", schema = @Schema(implementation = SessionDto.class))
-    )
+    @ApiResponse(content = @Content(mediaType = "application/json", schema = @Schema(implementation = SessionDto.class)))
     @ApiResponse(
         responseCode = "404",
         description = "Session not found"
@@ -36,9 +34,7 @@ public interface SessionControllerV1 {
 
     @Get("/{token}")
     @Operation(summary = "Finds a session by token")
-    @ApiResponse(
-        content = @Content(mediaType = "application/json", schema = @Schema(implementation = SessionDto.class))
-    )
+    @ApiResponse(content = @Content(mediaType = "application/json", schema = @Schema(implementation = SessionDto.class)))
     @ApiResponse(
         responseCode = "404",
         description = "Session not found"
@@ -52,9 +48,7 @@ public interface SessionControllerV1 {
         summary = "Creates a new session",
         description = "Searches for a joinable mirror and creates a new session if one is found"
     )
-    @ApiResponse(
-        content = @Content(mediaType = "application/json", schema = @Schema(implementation = SessionDto.class))
-    )
+    @ApiResponse(content = @Content(mediaType = "application/json", schema = @Schema(implementation = SessionDto.class)))
     @ApiResponse(
         responseCode = "409",
         description = "Player already has a session"

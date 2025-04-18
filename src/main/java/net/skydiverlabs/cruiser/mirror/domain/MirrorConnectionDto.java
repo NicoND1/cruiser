@@ -18,7 +18,7 @@ import java.util.UUID;
 @AllArgsConstructor
 @NoArgsConstructor
 public class MirrorConnectionDto implements MirrorConnection {
-    private UUID id;
+    private UUID id; // TODO: remove
     private String host;
     private int port;
 

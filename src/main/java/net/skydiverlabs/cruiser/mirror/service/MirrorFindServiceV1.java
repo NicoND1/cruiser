@@ -1,5 +1,7 @@
 package net.skydiverlabs.cruiser.mirror.service;
 
+import io.micronaut.http.HttpStatus;
+import io.micronaut.http.exceptions.HttpStatusException;
 import jakarta.inject.Inject;
 import jakarta.inject.Singleton;
 import net.skydiverlabs.cruiser.mirror.domain.Mirror;
@@ -21,6 +23,23 @@ public class MirrorFindServiceV1 implements MirrorFindService {
     @Inject
     public MirrorFindServiceV1(MirrorRepository mirrorRepository) {
         this.mirrorRepository = mirrorRepository;
+    }
+
+    @Override
+    public @NotNull String getHeaderKey() {
+        return "Mirror-Id";
+    }
+
+    @Override
+    public @NotNull Optional<Mirror> find(@NotNull String rawKey) {
+        UUID id;
+        try {
+            id = UUID.fromString(rawKey);
+        } catch (IllegalArgumentException e) {
+            throw new HttpStatusException(HttpStatus.NOT_ACCEPTABLE, "Invalid UUID format for resolvable key");
+        }
+
+        return find(id);
     }
 
     @Override

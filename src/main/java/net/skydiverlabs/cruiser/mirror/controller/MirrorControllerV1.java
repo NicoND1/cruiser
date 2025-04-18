@@ -1,53 +1,53 @@
 package net.skydiverlabs.cruiser.mirror.controller;
 
-import io.micronaut.http.annotation.Body;
+import io.micronaut.http.HttpResponse;
 import io.micronaut.http.annotation.Controller;
 import io.micronaut.http.annotation.Header;
 import io.micronaut.http.annotation.Post;
-import jakarta.inject.Inject;
-import net.skydiverlabs.cruiser.mirror.domain.Mirror;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import net.skydiverlabs.cruiser.mirror.domain.MirrorConnection;
 import net.skydiverlabs.cruiser.mirror.domain.MirrorConnectionDto;
 import net.skydiverlabs.cruiser.mirror.domain.MirrorDto;
-import net.skydiverlabs.cruiser.mirror.service.MirrorAuthenticateService;
-import net.skydiverlabs.cruiser.mirror.service.MirrorPingService;
-import net.skydiverlabs.cruiser.player.domain.Player;
-import net.skydiverlabs.cruiser.player.domain.PlayerDto;
+import net.skydiverlabs.cruiser.mirror.domain.Network;
+import net.skydiverlabs.cruiser.player.domain.session.Authenticated;
+import net.skydiverlabs.cruiser.player.domain.session.Session;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
-import java.util.List;
 import java.util.UUID;
 
 /**
  * @author Nico_ND1
  */
-// TODO: Only callable for a mirror (authentication)?
-@Controller
-public class MirrorControllerV1 {
-    private final MirrorPingService pingService;
-    private final MirrorAuthenticateService authenticateService;
-
-    @Inject
-    public MirrorControllerV1(MirrorPingService pingService, MirrorAuthenticateService authenticateService) {
-        this.pingService = pingService;
-        this.authenticateService = authenticateService;
-    }
-
+@Controller("/mirror")
+public interface MirrorControllerV1 {
     @Post("/mirror/server/authenticate")
-    public @NotNull MirrorDto authenticate(@NotNull MirrorConnectionDto connection) {
-        Mirror authenticated = this.authenticateService.authenticateServer(connection);
-        return MirrorDto.of(authenticated);
-    }
+    @Operation(summary = "Authenticate the server to be able to ping periodically")
+    @ApiResponse(content = @Content(mediaType = "application/json", schema = @Schema(implementation = MirrorDto.class)))
+    HttpResponse<MirrorDto> authenticateServer(
+        @NotNull @Network @Parameter(
+            description = "Mirror connection info",
+            schema = @Schema(implementation = MirrorConnectionDto.class)
+        ) MirrorConnection connection
+    );
 
-    @Post("/mirror/ping")
-    public void ping(
-        @NotNull @Header UUID mirrorId,
-        @NotNull @Body List<PlayerDto> players
-    ) {
-        this.pingService.ping(mirrorId, players.stream().map(Player.class::cast).toList());
-    }
+    @Post("/mirror/server/ping")
+    @Operation(summary = "Ping the server to update availability")
+    HttpResponse<Void> ping(
+        @NotNull @Header("Mirror-Id") @Parameter(description = "Id of the pinging mirror") UUID mirrorId
+    );
 
     @Post("/mirror/client/authenticate")
-    public boolean authenticate(@NotNull MirrorConnectionDto connection, @NotNull String sessionToken) {
-        return this.authenticateService.authenticateClient(connection, sessionToken);
-    }
+    @Operation(summary = "Authenticate the client to verify a session action")
+    HttpResponse<Boolean> authenticate(
+        @Nullable @Network @Parameter(
+            description = "Optional mirror connection info to verify with the session's mirror",
+            schema = @Schema(implementation = MirrorConnectionDto.class)
+        ) MirrorConnection connection,
+        @Authenticated Session session
+    );
 }
