@@ -1,6 +1,7 @@
 package net.skydiverlabs.cruiser.mirror.domain;
 
 import com.google.common.base.Preconditions;
+import io.micronaut.serde.annotation.Serdeable;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -18,6 +19,7 @@ import java.util.UUID;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
+@Serdeable
 public class MirrorDto implements Mirror {
     private UUID id;
     private Date lastUpdate;

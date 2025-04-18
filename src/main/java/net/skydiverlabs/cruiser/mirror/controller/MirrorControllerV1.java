@@ -1,7 +1,6 @@
 package net.skydiverlabs.cruiser.mirror.controller;
 
 import io.micronaut.http.HttpResponse;
-import io.micronaut.http.annotation.Controller;
 import io.micronaut.http.annotation.Header;
 import io.micronaut.http.annotation.Post;
 import io.swagger.v3.oas.annotations.Operation;
@@ -23,7 +22,6 @@ import java.util.UUID;
 /**
  * @author Nico_ND1
  */
-@Controller("/mirror")
 public interface MirrorControllerV1 {
     @Post("/mirror/server/authenticate")
     @Operation(summary = "Authenticate the server to be able to ping periodically")

@@ -2,7 +2,6 @@ package net.skydiverlabs.cruiser.player.controller.session;
 
 import io.micronaut.http.HttpResponse;
 import io.micronaut.http.annotation.Body;
-import io.micronaut.http.annotation.Controller;
 import io.micronaut.http.annotation.Get;
 import io.micronaut.http.annotation.PathVariable;
 import io.micronaut.http.annotation.Post;
@@ -19,7 +18,6 @@ import java.util.UUID;
 /**
  * @author Nico_ND1
  */
-@Controller("/session")
 public interface SessionControllerV1 {
     @Get("/{id}")
     @Operation(summary = "Finds a session by ID")

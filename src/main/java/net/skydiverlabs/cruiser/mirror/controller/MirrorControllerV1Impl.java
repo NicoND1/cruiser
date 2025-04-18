@@ -27,7 +27,7 @@ import java.util.UUID;
  * @author Nico_ND1
  */
 // TODO: Only callable for a mirror (authentication)?
-@Controller
+@Controller("/mirror")
 public class MirrorControllerV1Impl extends AbstractController implements MirrorControllerV1 {
     private final MirrorPingService pingService;
     private final MirrorAuthenticateService authenticateService;

@@ -1,14 +1,13 @@
 package net.skydiverlabs.cruiser.mirror.domain;
 
 import com.google.common.base.Preconditions;
+import io.micronaut.serde.annotation.Serdeable;
 import jakarta.persistence.Embeddable;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-
-import java.util.UUID;
 
 /**
  * @author Nico_ND1
@@ -17,8 +16,8 @@ import java.util.UUID;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
+@Serdeable
 public class MirrorConnectionDto implements MirrorConnection {
-    private UUID id; // TODO: remove
     private String host;
     private int port;
 
@@ -28,7 +27,6 @@ public class MirrorConnectionDto implements MirrorConnection {
         }
 
         return new MirrorConnectionDto(
-            connection.getId(),
             connection.getHost(),
             connection.getPort()
         );

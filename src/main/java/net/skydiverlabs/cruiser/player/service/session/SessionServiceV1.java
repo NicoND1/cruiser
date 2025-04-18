@@ -1,5 +1,6 @@
 package net.skydiverlabs.cruiser.player.service.session;
 
+import io.micronaut.core.util.StringUtils;
 import io.micronaut.http.HttpStatus;
 import io.micronaut.http.exceptions.HttpStatusException;
 import io.micronaut.security.authentication.Authentication;
@@ -21,6 +22,7 @@ import net.skydiverlabs.cruiser.player.service.PlayerFindService;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.Random;
 import java.util.UUID;
 
 /**
@@ -33,15 +35,20 @@ public class SessionServiceV1 implements SessionService {
     private final SessionFindService sessionFindService;
     private final PlayerFindService playerFindService;
     private final MirrorFindService mirrorFindService;
-    private final JwtTokenGenerator tokenGenerator;
+    //private final JwtTokenGenerator tokenGenerator;
 
     @Inject
-    public SessionServiceV1(SessionRepository sessionRepository, SessionFindService sessionFindService, PlayerFindService playerFindService, MirrorFindService mirrorFindService, JwtTokenGenerator tokenGenerator) {
+    public SessionServiceV1(
+        SessionRepository sessionRepository, SessionFindService sessionFindService,
+        PlayerFindService playerFindService,
+        MirrorFindService mirrorFindService
+        //JwtTokenGenerator tokenGenerator
+    ) {
         this.sessionRepository = sessionRepository;
         this.sessionFindService = sessionFindService;
         this.playerFindService = playerFindService;
         this.mirrorFindService = mirrorFindService;
-        this.tokenGenerator = tokenGenerator;
+        //this.tokenGenerator = tokenGenerator;
     }
 
     @Override
@@ -73,9 +80,10 @@ public class SessionServiceV1 implements SessionService {
     }
 
     private @NotNull String generateToken(@NotNull String authenticationName) {
-        String token = this.tokenGenerator.generateToken(Authentication.build(authenticationName), null)
-            .orElseThrow(() -> new HttpStatusException(HttpStatus.PRECONDITION_FAILED, "Failed to generate token"));
-        log.debug("Generated token {} for authentication name {}", token, authenticationName);
+        //String token = this.tokenGenerator.generateToken(Authentication.build(authenticationName), null)
+        //    .orElseThrow(() -> new HttpStatusException(HttpStatus.PRECONDITION_FAILED, "Failed to generate token"));
+        //log.debug("Generated token {} for authentication name {}", token, authenticationName);
+        String token = Integer.toString(new Random().nextInt(10000));
         return token;
     }
 

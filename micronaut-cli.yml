@@ -1,5 +1,5 @@
 applicationType: default
-defaultPackage: net.skydiverlabs
+defaultPackage: net.skydiverlabs.cruiser
 testFramework: junit
 sourceLanguage: java
 buildTool: gradle

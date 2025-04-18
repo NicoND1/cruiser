@@ -1,5 +1,6 @@
 package net.skydiverlabs.cruiser.mirror.domain.object;
 
+import io.micronaut.serde.annotation.Serdeable;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
@@ -8,6 +9,7 @@ import lombok.NoArgsConstructor;
  */
 @Data
 @NoArgsConstructor
+@Serdeable
 public class Vector3D {
     private float x;
     private float y;

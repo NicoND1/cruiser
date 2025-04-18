@@ -1,9 +1,10 @@
 package net.skydiverlabs.cruiser.player.controller;
 
 import io.micronaut.http.HttpResponse;
+import io.micronaut.http.annotation.Controller;
 import jakarta.inject.Inject;
-import jakarta.inject.Singleton;
 import jakarta.persistence.EntityNotFoundException;
+import lombok.extern.log4j.Log4j2;
 import net.skydiverlabs.cruiser.controller.AbstractController;
 import net.skydiverlabs.cruiser.player.domain.Player;
 import net.skydiverlabs.cruiser.player.domain.PlayerDto;
@@ -17,7 +18,8 @@ import java.util.UUID;
 /**
  * @author Nico_ND1
  */
-@Singleton
+@Controller("/player")
+@Log4j2
 public class PlayerControllerV1Impl extends AbstractController implements PlayerControllerV1 {
     private final PlayerFindService findService;
     private final PlayerService service;
@@ -26,6 +28,7 @@ public class PlayerControllerV1Impl extends AbstractController implements Player
     public PlayerControllerV1Impl(PlayerFindService findService, PlayerService service) {
         this.findService = findService;
         this.service = service;
+        log.info("Yo we loadddding");
     }
 
     @Override

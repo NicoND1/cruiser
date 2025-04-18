@@ -1,8 +1,8 @@
 package net.skydiverlabs.cruiser.player.controller.session;
 
 import io.micronaut.http.HttpResponse;
+import io.micronaut.http.annotation.Controller;
 import jakarta.inject.Inject;
-import jakarta.inject.Singleton;
 import jakarta.persistence.EntityNotFoundException;
 import net.skydiverlabs.cruiser.controller.AbstractController;
 import net.skydiverlabs.cruiser.player.domain.session.Session;
@@ -19,7 +19,7 @@ import java.util.UUID;
 /**
  * @author Nico_ND1
  */
-@Singleton
+@Controller("/session")
 public class SessionControllerV1Impl extends AbstractController implements SessionControllerV1 {
     private final SessionService service;
     private final SessionFindService findService;

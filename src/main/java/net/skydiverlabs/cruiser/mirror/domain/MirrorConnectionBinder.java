@@ -25,7 +25,7 @@ public class MirrorConnectionBinder implements AnnotatedRequestArgumentBinder<Ne
             String host = headers.get("Mirror-Host");
             String port = headers.get("Mirror-Port");
 
-            return () -> Optional.of(new MirrorConnectionDto(null, host, Integer.parseInt(port)));
+            return () -> Optional.of(new MirrorConnectionDto(host, Integer.parseInt(port)));
         }
         return BindingResult.empty();
     }

@@ -9,12 +9,27 @@ micronaut:
           secret:
             generator:
               secret: ${JWT_GENERATOR_SIGNATURE_SECRET:pleaseChangeThisSecretForANewOne}
+    enabled: false
 jpa:
   default:
+    packages-to-scan:
+      - net.skydiverlabs.cruiser
     properties:
+      javax.persistence.validation.mode: none
       hibernate:
         hbm2ddl:
           auto: update
         connection:
           db-type: postgres
-    reactive: true
+logger:
+  levels:
+    io.micronaut.security: DEBUG
+    net.skydiverlabs: DEBUG
+datasources:
+  default:
+    url: jdbc:postgresql://157.90.177.110:5432/crownfall
+    driverClassName: org.postgresql.Driver
+    username: skydiver
+    password: kMchKs2DStrQ9aYbSSxmQHMVdqBg9MCZ
+    dialect: POSTGRES
+    schema-generate: CREATE
