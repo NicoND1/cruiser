@@ -19,7 +19,6 @@ public interface Session extends Identifiable {
 
     enum State {
         INITIATED,
-        CONNECTING,
         CONNECTED,
         DISCONNECTED,
         DESTROYED

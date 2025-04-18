@@ -6,14 +6,15 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.Collection;
 import java.util.Optional;
+import java.util.UUID;
 
 /**
  * @author Nico_ND1
  */
 public interface MirrorFindService {
-    @NotNull Optional<Mirror> findJoinableMirror(@NotNull Player player);
+    @NotNull Optional<Mirror> find(@NotNull UUID id);
 
-    @NotNull Optional<Mirror> findMirror(@NotNull Player player);
+    @NotNull Optional<Mirror> findJoinableMirror(@NotNull Player player);
 
     @NotNull Collection<Mirror> getMirrors();
 }

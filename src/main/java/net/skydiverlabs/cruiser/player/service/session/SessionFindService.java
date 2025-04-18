@@ -14,4 +14,6 @@ public interface SessionFindService {
     @NotNull Optional<SessionEntity> findSession(@NotNull UUID id);
 
     @NotNull Optional<SessionEntity> findSession(@NotNull Player player);
+
+    @NotNull Optional<SessionEntity> findSession(@NotNull String sessionToken);
 }

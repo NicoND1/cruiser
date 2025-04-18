@@ -2,6 +2,7 @@ package net.skydiverlabs.cruiser.player.controller;
 
 import io.micronaut.http.annotation.Controller;
 import io.micronaut.http.annotation.Get;
+import io.micronaut.http.annotation.PathVariable;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityNotFoundException;
 import net.skydiverlabs.cruiser.player.domain.PlayerDto;
@@ -24,7 +25,9 @@ public class PlayerControllerV1 {
     }
 
     @Get("/player/{id}")
-    public @NotNull PlayerDto findPlayer(@NotNull UUID id) {
+    public @NotNull PlayerDto findPlayer(
+        @NotNull @PathVariable UUID id
+    ) {
         PlayerEntity playerEntity = this.findService.find(id).orElseThrow(EntityNotFoundException::new);
         return PlayerDto.of(playerEntity);
     }

@@ -7,6 +7,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 import net.skydiverlabs.cruiser.player.domain.Player;
 import org.jetbrains.annotations.NotNull;
 
@@ -17,6 +18,7 @@ import java.util.UUID;
  */
 @Entity
 @Table
+@Setter
 @NoArgsConstructor
 public class PlayerEntity implements Player {
     @Id

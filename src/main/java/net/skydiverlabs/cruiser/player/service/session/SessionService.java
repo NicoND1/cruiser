@@ -11,4 +11,6 @@ public interface SessionService {
     @NotNull Session createSession(@NotNull Player player);
 
     void disbandSession(@NotNull Player player, boolean disconnected);
+
+    void confirmConnection(@NotNull Player player);
 }

@@ -11,4 +11,6 @@ import java.util.UUID;
  */
 public interface PlayerFindService {
     @NotNull Optional<PlayerEntity> find(@NotNull UUID id);
+
+    @NotNull Optional<PlayerEntity> find(@NotNull String name);
 }

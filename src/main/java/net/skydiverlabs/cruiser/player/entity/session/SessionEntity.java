@@ -9,6 +9,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 import net.skydiverlabs.cruiser.mirror.domain.MirrorConnectionDto;
 import net.skydiverlabs.cruiser.player.domain.session.Session;
 import net.skydiverlabs.cruiser.player.entity.PlayerEntity;
@@ -21,6 +22,7 @@ import java.util.UUID;
  */
 @Entity
 @Table
+@Setter
 @NoArgsConstructor
 public class SessionEntity implements Session {
     @Id
