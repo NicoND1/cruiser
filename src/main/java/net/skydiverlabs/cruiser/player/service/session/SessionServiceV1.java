@@ -17,7 +17,6 @@ import net.skydiverlabs.cruiser.player.entity.PlayerEntity;
 import net.skydiverlabs.cruiser.player.entity.session.SessionEntity;
 import net.skydiverlabs.cruiser.player.entity.session.SessionRepository;
 import net.skydiverlabs.cruiser.player.service.PlayerFindService;
-import org.hibernate.annotations.Cache;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -42,7 +41,6 @@ public class SessionServiceV1 implements SessionService {
     }
 
     @Override
-    @Cache()
     public @NotNull Session createSession(@NotNull Player player) {
         if (this.sessionFindService.findSession(player).isPresent()) {
             throw new HttpStatusException(HttpStatus.CONFLICT, "Player already has a session");

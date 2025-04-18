@@ -1,6 +1,5 @@
 package net.skydiverlabs.cruiser.mirror.service;
 
-import io.micronaut.scheduling.annotation.Scheduled;
 import jakarta.inject.Inject;
 import jakarta.inject.Singleton;
 import net.skydiverlabs.cruiser.mirror.domain.Mirror;
@@ -41,7 +40,7 @@ public class MirrorFindServiceV1 implements MirrorFindService {
             .toList();
     }
 
-    @Scheduled
+    //@Scheduled
     public void testTimeout() {
         // TODO: timeout mirrors
     }

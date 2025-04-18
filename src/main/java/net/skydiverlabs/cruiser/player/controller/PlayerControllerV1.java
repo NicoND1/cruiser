@@ -1,13 +1,17 @@
 package net.skydiverlabs.cruiser.player.controller;
 
+import io.micronaut.http.HttpResponse;
+import io.micronaut.http.annotation.Body;
 import io.micronaut.http.annotation.Controller;
 import io.micronaut.http.annotation.Get;
 import io.micronaut.http.annotation.PathVariable;
-import jakarta.inject.Inject;
-import jakarta.persistence.EntityNotFoundException;
+import io.micronaut.http.annotation.Post;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import net.skydiverlabs.cruiser.player.domain.PlayerDto;
-import net.skydiverlabs.cruiser.player.entity.PlayerEntity;
-import net.skydiverlabs.cruiser.player.service.PlayerFindService;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.UUID;
@@ -15,20 +19,31 @@ import java.util.UUID;
 /**
  * @author Nico_ND1
  */
-@Controller
-public class PlayerControllerV1 {
-    private final PlayerFindService findService;
-
-    @Inject
-    public PlayerControllerV1(PlayerFindService findService) {
-        this.findService = findService;
-    }
-
-    @Get("/player/{id}")
-    public @NotNull PlayerDto findPlayer(
+@Controller("/player")
+public interface PlayerControllerV1 {
+    @Get("/{id}")
+    @Operation(summary = "Finds a player by ID")
+    @ApiResponse(
+        content = @Content(mediaType = "application/json", schema = @Schema(implementation = PlayerDto.class))
+    )
+    @ApiResponse(
+        responseCode = "404",
+        description = "Player not found"
+    )
+    HttpResponse<PlayerDto> find(
         @NotNull @PathVariable UUID id
-    ) {
-        PlayerEntity playerEntity = this.findService.find(id).orElseThrow(EntityNotFoundException::new);
-        return PlayerDto.of(playerEntity);
-    }
+    );
+
+    @Post
+    @Operation(summary = "Creates a new player")
+    @ApiResponse(
+        content = @Content(mediaType = "application/json", schema = @Schema(implementation = PlayerDto.class))
+    )
+    @ApiResponse(
+        responseCode = "409",
+        description = "Player name already exists"
+    )
+    HttpResponse<PlayerDto> create(
+        @NotNull @Body @Parameter(description = "Name of the player") String name
+    );
 }

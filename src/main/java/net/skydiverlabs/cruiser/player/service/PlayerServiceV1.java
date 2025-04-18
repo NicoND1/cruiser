@@ -38,8 +38,6 @@ public class PlayerServiceV1 implements PlayerService {
             throw new HttpStatusException(HttpStatus.CONFLICT, "Player name already exists");
         }
 
-        this.playerFindService.find("")
-
         PlayerEntity playerEntity = new PlayerEntity();
         playerEntity.setName(name);
         this.playerRepository.save(playerEntity);
