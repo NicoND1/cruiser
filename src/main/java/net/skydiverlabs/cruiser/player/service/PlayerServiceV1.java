@@ -3,12 +3,12 @@ package net.skydiverlabs.cruiser.player.service;
 import io.micronaut.http.HttpStatus;
 import io.micronaut.http.exceptions.HttpStatusException;
 import jakarta.inject.Singleton;
+import lombok.extern.log4j.Log4j2;
 import net.skydiverlabs.cruiser.player.domain.Player;
 import net.skydiverlabs.cruiser.player.domain.platform.PlatformLink;
 import net.skydiverlabs.cruiser.player.entity.PlayerEntity;
 import net.skydiverlabs.cruiser.player.entity.PlayerRepository;
 import net.skydiverlabs.cruiser.player.entity.platform.PlatformLinkEntity;
-import net.skydiverlabs.cruiser.player.service.platform.PlatformService;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.UUID;
@@ -17,19 +17,17 @@ import java.util.UUID;
  * @author Nico_ND1
  */
 @Singleton
+@Log4j2
 public class PlayerServiceV1 implements PlayerService {
     private final PlayerRepository playerRepository;
     private final PlayerFindService playerFindService;
-    private final PlatformService platformService;
 
     public PlayerServiceV1(
         PlayerRepository playerRepository,
-        PlayerFindService playerFindService,
-        PlatformService platformService
+        PlayerFindService playerFindService
     ) {
         this.playerRepository = playerRepository;
         this.playerFindService = playerFindService;
-        this.platformService = platformService;
     }
 
     @Override
@@ -38,9 +36,13 @@ public class PlayerServiceV1 implements PlayerService {
             throw new HttpStatusException(HttpStatus.CONFLICT, "Player name already exists");
         }
 
+        log.debug("Creating player with name: {}", name);
+
         PlayerEntity playerEntity = new PlayerEntity();
         playerEntity.setName(name);
         this.playerRepository.save(playerEntity);
+
+        log.debug("Created player: {}", playerEntity);
 
         return playerEntity;
     }

@@ -7,6 +7,7 @@ import io.micronaut.security.token.jwt.generator.JwtTokenGenerator;
 import jakarta.inject.Inject;
 import jakarta.inject.Singleton;
 import jakarta.persistence.EntityNotFoundException;
+import lombok.extern.log4j.Log4j2;
 import net.skydiverlabs.cruiser.mirror.domain.Mirror;
 import net.skydiverlabs.cruiser.mirror.domain.MirrorConnectionDto;
 import net.skydiverlabs.cruiser.mirror.service.MirrorFindService;
@@ -20,10 +21,13 @@ import net.skydiverlabs.cruiser.player.service.PlayerFindService;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.UUID;
+
 /**
  * @author Nico_ND1
  */
 @Singleton
+@Log4j2
 public class SessionServiceV1 implements SessionService {
     private final SessionRepository sessionRepository;
     private final SessionFindService sessionFindService;
@@ -46,39 +50,49 @@ public class SessionServiceV1 implements SessionService {
             throw new HttpStatusException(HttpStatus.CONFLICT, "Player already has a session");
         }
 
+        log.debug("Creating session for player: {}", player);
+
         SessionEntity sessionEntity = new SessionEntity();
         sessionEntity.setState(State.INITIATED);
         sessionEntity.setToken(generateToken(player.getName()));
 
+        log.debug("Finding joinable mirror for player: {}", player);
         Mirror joinableMirror = this.mirrorFindService.findJoinableMirror(player)
             .orElseThrow(() -> new HttpStatusException(HttpStatus.EXPECTATION_FAILED, "No joinable mirror found"));
         sessionEntity.setMirrorConnection(MirrorConnectionDto.of(joinableMirror));
+        log.debug("Found joinable mirror: {}", sessionEntity.getMirrorConnection());
 
         PlayerEntity playerEntity = this.playerFindService.find(player.getId()).orElseThrow(EntityNotFoundException::new);
         sessionEntity.setPlayer(playerEntity);
 
         this.sessionRepository.save(sessionEntity);
 
+        log.debug("Created session: {}", sessionEntity);
+
         return sessionEntity;
     }
 
     private @NotNull String generateToken(@NotNull String authenticationName) {
-        return this.tokenGenerator.generateToken(Authentication.build(authenticationName), null)
+        String token = this.tokenGenerator.generateToken(Authentication.build(authenticationName), null)
             .orElseThrow(() -> new HttpStatusException(HttpStatus.PRECONDITION_FAILED, "Failed to generate token"));
+        log.debug("Generated token {} for authentication name {}", token, authenticationName);
+        return token;
     }
 
     @Override
-    public void disbandSession(@NotNull Player player, boolean disconnected) {
-        updateSessionState(player, null, State.DISCONNECTED);
+    public void disbandSession(@NotNull UUID sessionId, boolean disconnected) {
+        updateSessionState(sessionId, null, State.DISCONNECTED);
     }
 
     @Override
-    public void confirmConnection(@NotNull Player player) {
-        updateSessionState(player, State.INITIATED, State.CONNECTED);
+    public void confirmConnection(@NotNull UUID sessionId) {
+        updateSessionState(sessionId, State.INITIATED, State.CONNECTED);
     }
 
-    private void updateSessionState(@NotNull Player player, @Nullable State expectedState, @NotNull State newState) {
-        SessionEntity sessionEntity = this.sessionFindService.findSession(player).orElseThrow(EntityNotFoundException::new);
+    private void updateSessionState(@NotNull UUID sessionId, @Nullable State expectedState, @NotNull State newState) {
+        SessionEntity sessionEntity = this.sessionFindService.findSession(sessionId).orElseThrow(EntityNotFoundException::new);
+        log.debug("Updating session state for id {}: {} -> {}", sessionId, sessionEntity.getState(), newState);
+
         if (expectedState != null && sessionEntity.getState() != expectedState) {
             throw new HttpStatusException(HttpStatus.EXPECTATION_FAILED, "Session state must be " + expectedState);
         }
