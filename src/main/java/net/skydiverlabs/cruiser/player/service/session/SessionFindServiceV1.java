@@ -31,6 +31,11 @@ public class SessionFindServiceV1 implements SessionFindService {
     }
 
     @Override
+    public @NotNull Optional<SessionEntity> findActiveSession(@NotNull Player player) {
+        return this.sessionRepository.findByPlayer_IdAndActiveTrue(player.getId());
+    }
+
+    @Override
     public @NotNull Optional<SessionEntity> findSession(@NotNull String sessionToken) {
         return this.sessionRepository.findByToken(sessionToken);
     }

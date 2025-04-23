@@ -52,6 +52,12 @@ public class SessionControllerV1Impl extends AbstractController implements Sessi
     }
 
     @Override
+    public HttpResponse<Void> ping(@NotNull String token) {
+        this.service.pingSession(token);
+        return HttpResponse.ok();
+    }
+
+    @Override
     public HttpResponse<Void> disband(@NotNull UUID id, boolean disconnected) {
         this.service.disbandSession(id, disconnected);
         return HttpResponse.ok();

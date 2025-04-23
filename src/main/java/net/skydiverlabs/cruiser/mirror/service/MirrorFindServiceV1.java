@@ -5,6 +5,7 @@ import io.micronaut.http.exceptions.HttpStatusException;
 import jakarta.inject.Inject;
 import jakarta.inject.Singleton;
 import net.skydiverlabs.cruiser.mirror.domain.Mirror;
+import net.skydiverlabs.cruiser.mirror.entity.MirrorEntity;
 import net.skydiverlabs.cruiser.mirror.entity.MirrorRepository;
 import net.skydiverlabs.cruiser.player.domain.Player;
 import org.jetbrains.annotations.NotNull;
@@ -49,7 +50,11 @@ public class MirrorFindServiceV1 implements MirrorFindService {
 
     @Override
     public @NotNull Optional<Mirror> findJoinableMirror(@NotNull Player player) {
-        return Optional.empty();
+        Collection<MirrorEntity> activeMirrors = this.mirrorRepository.findByActiveTrue();
+        if (activeMirrors.isEmpty()) {
+            return Optional.empty();
+        }
+        return activeMirrors.stream().findFirst().map(Mirror.class::cast);
     }
 
     @Override

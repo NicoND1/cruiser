@@ -30,6 +30,17 @@ public interface PlayerControllerV1 {
         @NotNull @PathVariable UUID id
     );
 
+    @Get("/name/{name}")
+    @Operation(summary = "Finds a player by name")
+    @ApiResponse(content = @Content(mediaType = "application/json", schema = @Schema(implementation = PlayerDto.class)))
+    @ApiResponse(
+        responseCode = "404",
+        description = "Player not found"
+    )
+    HttpResponse<PlayerDto> find(
+        @NotNull @PathVariable String name
+    );
+
     @Post
     @Operation(summary = "Creates a new player")
     @ApiResponse(content = @Content(mediaType = "application/json", schema = @Schema(implementation = PlayerDto.class)))

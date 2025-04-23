@@ -1,10 +1,9 @@
 package net.skydiverlabs.cruiser.player.service.session;
 
-import io.micronaut.core.util.StringUtils;
 import io.micronaut.http.HttpStatus;
 import io.micronaut.http.exceptions.HttpStatusException;
-import io.micronaut.security.authentication.Authentication;
-import io.micronaut.security.token.jwt.generator.JwtTokenGenerator;
+import io.micronaut.scheduling.annotation.Scheduled;
+import io.micronaut.transaction.annotation.Transactional;
 import jakarta.inject.Inject;
 import jakarta.inject.Singleton;
 import jakarta.persistence.EntityNotFoundException;
@@ -22,8 +21,10 @@ import net.skydiverlabs.cruiser.player.service.PlayerFindService;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.Date;
 import java.util.Random;
 import java.util.UUID;
+import java.util.concurrent.TimeUnit;
 
 /**
  * @author Nico_ND1
@@ -51,9 +52,31 @@ public class SessionServiceV1 implements SessionService {
         //this.tokenGenerator = tokenGenerator;
     }
 
+    @Scheduled(fixedRate = "10s", fixedDelay = "3s")
+    @Transactional
+    public void clearOldSessions() {
+        log.info("Marking old sessions as inactive");
+        for (SessionEntity sessionEntity : this.sessionRepository.findByActiveTrue()) {
+            Date lastPing = sessionEntity.getLastPing();
+            if (lastPing == null) {
+                log.info("Trying to mark inactive: " + sessionEntity + " (ID: " + sessionEntity.getId() + ")");
+                sessionEntity.setActive(false);
+                this.sessionRepository.save(sessionEntity);
+                continue;
+            }
+
+            long lastPingTime = lastPing.getTime();
+            if (lastPingTime + TimeUnit.SECONDS.toMillis(60) < System.currentTimeMillis()) {
+                log.info("Session {} is inactive", sessionEntity.getId());
+                sessionEntity.setActive(false);
+                this.sessionRepository.save(sessionEntity);
+            }
+        }
+    }
+
     @Override
     public @NotNull Session createSession(@NotNull Player player) {
-        if (this.sessionFindService.findSession(player).isPresent()) {
+        if (this.sessionFindService.findActiveSession(player).isPresent()) {
             throw new HttpStatusException(HttpStatus.CONFLICT, "Player already has a session");
         }
 
@@ -62,6 +85,8 @@ public class SessionServiceV1 implements SessionService {
         SessionEntity sessionEntity = new SessionEntity();
         sessionEntity.setState(State.INITIATED);
         sessionEntity.setToken(generateToken(player.getName()));
+        sessionEntity.setLastPing(new Date());
+        sessionEntity.setActive(true);
 
         log.debug("Finding joinable mirror for player: {}", player);
         Mirror joinableMirror = this.mirrorFindService.findJoinableMirror(player)
@@ -79,11 +104,21 @@ public class SessionServiceV1 implements SessionService {
         return sessionEntity;
     }
 
+    @Override
+    @Transactional
+    public void pingSession(@NotNull String token) {
+        SessionEntity sessionEntity = this.sessionFindService.findSession(token).orElseThrow(EntityNotFoundException::new);
+        log.debug("Pinging session: {}", sessionEntity);
+
+        sessionEntity.setLastPing(new Date());
+        this.sessionRepository.save(sessionEntity);
+    }
+
     private @NotNull String generateToken(@NotNull String authenticationName) {
         //String token = this.tokenGenerator.generateToken(Authentication.build(authenticationName), null)
         //    .orElseThrow(() -> new HttpStatusException(HttpStatus.PRECONDITION_FAILED, "Failed to generate token"));
         //log.debug("Generated token {} for authentication name {}", token, authenticationName);
-        String token = Integer.toString(new Random().nextInt(10000));
+        String token = Integer.toString(new Random().nextInt(100000000));
         return token;
     }
 
@@ -106,6 +141,10 @@ public class SessionServiceV1 implements SessionService {
         }
 
         sessionEntity.setState(newState);
+
+        if (newState == State.DISCONNECTED || newState == State.DESTROYED) {
+            sessionEntity.setActive(false);
+        }
 
         this.sessionRepository.save(sessionEntity);
     }

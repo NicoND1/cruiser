@@ -1,24 +1,18 @@
 package net.skydiverlabs.cruiser.mirror.controller;
 
 import io.micronaut.http.HttpResponse;
-import io.micronaut.http.annotation.Body;
 import io.micronaut.http.annotation.Controller;
-import io.micronaut.http.annotation.Header;
-import io.micronaut.http.annotation.Post;
 import jakarta.inject.Inject;
+import jakarta.persistence.EntityNotFoundException;
 import net.skydiverlabs.cruiser.controller.AbstractController;
 import net.skydiverlabs.cruiser.mirror.domain.Mirror;
-import net.skydiverlabs.cruiser.mirror.domain.MirrorConnection;
 import net.skydiverlabs.cruiser.mirror.domain.MirrorConnectionDto;
 import net.skydiverlabs.cruiser.mirror.domain.MirrorDto;
-import net.skydiverlabs.cruiser.mirror.domain.Network;
 import net.skydiverlabs.cruiser.mirror.service.MirrorAuthenticateService;
 import net.skydiverlabs.cruiser.mirror.service.MirrorPingService;
-import net.skydiverlabs.cruiser.player.domain.Player;
-import net.skydiverlabs.cruiser.player.domain.PlayerDto;
-import net.skydiverlabs.cruiser.player.domain.session.Session;
+import net.skydiverlabs.cruiser.player.entity.session.SessionEntity;
+import net.skydiverlabs.cruiser.player.service.session.SessionFindService;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 import java.util.UUID;
@@ -31,37 +25,17 @@ import java.util.UUID;
 public class MirrorControllerV1Impl extends AbstractController implements MirrorControllerV1 {
     private final MirrorPingService pingService;
     private final MirrorAuthenticateService authenticateService;
+    private final SessionFindService sessionFindService;
 
     @Inject
-    public MirrorControllerV1Impl(MirrorPingService pingService, MirrorAuthenticateService authenticateService) {
+    public MirrorControllerV1Impl(MirrorPingService pingService, MirrorAuthenticateService authenticateService, SessionFindService sessionFindService) {
         this.pingService = pingService;
         this.authenticateService = authenticateService;
-    }
-
-    @Post("/mirror/server/authenticate")
-    public @NotNull MirrorDto authenticate(@NotNull MirrorConnectionDto connection) {
-        Mirror authenticated = this.authenticateService.authenticateServer(connection);
-        return MirrorDto.of(authenticated);
-    }
-
-    @Post("/mirror/ping")
-    public void ping(
-        @NotNull @Header UUID mirrorId,
-        @NotNull @Body List<PlayerDto> players
-    ) {
-        this.pingService.ping(mirrorId, players.stream().map(Player.class::cast).toList());
-    }
-
-    @Post("/mirror/client/authenticate")
-    public boolean authenticate(
-        @NotNull @Network MirrorConnection connection,
-        @NotNull String sessionToken
-    ) {
-        return this.authenticateService.authenticateClient(connection, sessionToken);
+        this.sessionFindService = sessionFindService;
     }
 
     @Override
-    public HttpResponse<MirrorDto> authenticateServer(@NotNull MirrorConnection connection) {
+    public HttpResponse<MirrorDto> authenticateServer(@NotNull MirrorConnectionDto connection) {
         Mirror mirror = this.authenticateService.authenticateServer(connection);
         return response(mirror, MirrorDto::of, HttpResponse::ok);
     }
@@ -73,14 +47,15 @@ public class MirrorControllerV1Impl extends AbstractController implements Mirror
     }
 
     @Override
-    public HttpResponse<Boolean> authenticate(@Nullable MirrorConnection connection, Session session) {
-        if (connection == null) {
+    public HttpResponse<Boolean> authenticate(/*@Nullable MirrorConnectionDto connection,*/ String sessionToken) {
+        SessionEntity session = this.sessionFindService.findSession(sessionToken).orElseThrow(EntityNotFoundException::new);
+        /*if (connection == null) {
             return HttpResponse.ok(true);
         }
 
         if (!session.getMirrorConnection().matches(connection)) {
             return HttpResponse.ok(false);
-        }
+        }*/
 
         return HttpResponse.ok(true);
     }

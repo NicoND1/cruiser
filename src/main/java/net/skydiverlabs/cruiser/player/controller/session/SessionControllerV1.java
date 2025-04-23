@@ -5,6 +5,7 @@ import io.micronaut.http.annotation.Body;
 import io.micronaut.http.annotation.Get;
 import io.micronaut.http.annotation.PathVariable;
 import io.micronaut.http.annotation.Post;
+import io.micronaut.transaction.annotation.Transactional;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -30,7 +31,7 @@ public interface SessionControllerV1 {
         @NotNull @PathVariable UUID id
     );
 
-    @Get("/{token}")
+    @Get("/token/{token}")
     @Operation(summary = "Finds a session by token")
     @ApiResponse(content = @Content(mediaType = "application/json", schema = @Schema(implementation = SessionDto.class)))
     @ApiResponse(
@@ -42,6 +43,7 @@ public interface SessionControllerV1 {
     );
 
     @Post
+    @Transactional
     @Operation(
         summary = "Creates a new session",
         description = "Searches for a joinable mirror and creates a new session if one is found"
@@ -59,7 +61,22 @@ public interface SessionControllerV1 {
         @NotNull @Body UUID playerId
     );
 
+    @Post("/token/{token}/ping")
+    @Transactional
+    @Operation(
+        summary = "Pings a session",
+        description = "Updates the last ping time of the session with the given ID to prevent automatic timeout"
+    )
+    @ApiResponse(
+        responseCode = "404",
+        description = "Session not found"
+    )
+    HttpResponse<Void> ping(
+        @NotNull @PathVariable String token
+    );
+
     @Post("/{id}/disband")
+    @Transactional
     @Operation(
         summary = "Disbands a session",
         description = "Disbands the session with the given ID making the token invalid"
@@ -74,6 +91,7 @@ public interface SessionControllerV1 {
     );
 
     @Post("/{id}/confirm")
+    @Transactional
     @Operation(
         summary = "Confirms the connection of the associated player",
         description = "If the session is in the INITIATED state, it will be changed to CONNECTED to confirm the connection"

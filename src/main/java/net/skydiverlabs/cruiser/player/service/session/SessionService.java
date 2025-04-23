@@ -12,6 +12,8 @@ import java.util.UUID;
 public interface SessionService {
     @NotNull Session createSession(@NotNull Player player);
 
+    void pingSession(@NotNull String token);
+
     void disbandSession(@NotNull UUID sessionId, boolean disconnected);
 
     void confirmConnection(@NotNull UUID sessionId);

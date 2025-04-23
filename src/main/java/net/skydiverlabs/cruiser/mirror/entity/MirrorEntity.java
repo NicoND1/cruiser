@@ -14,6 +14,7 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.Collection;
 import java.util.Date;
+import java.util.List;
 import java.util.UUID;
 
 /**
@@ -37,6 +38,9 @@ public class MirrorEntity implements Mirror {
     @Column(nullable = false)
     private Date lastUpdate;
 
+    @Column
+    private boolean active;
+
     @Override
     public @NotNull UUID getId() {
         return this.id;
@@ -57,8 +61,13 @@ public class MirrorEntity implements Mirror {
         return this.lastUpdate;
     }
 
+    public boolean isActive() {
+        return this.active;
+    }
+
     @Override
     public @NotNull Collection<Player> getPlayers() {
-        throw new UnsupportedOperationException();
+        return List.of();
+        //throw new UnsupportedOperationException();
     }
 }

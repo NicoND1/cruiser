@@ -33,3 +33,5 @@ datasources:
     password: kMchKs2DStrQ9aYbSSxmQHMVdqBg9MCZ
     dialect: POSTGRES
     schema-generate: CREATE
+app:
+  version: '%APP_VERSION_TOKEN%'

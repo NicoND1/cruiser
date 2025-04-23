@@ -35,6 +35,7 @@ public class MirrorAuthenticateServiceV1 implements MirrorAuthenticateService {
         mirrorEntity.setLastUpdate(new Date());
         mirrorEntity.setHost(connection.getHost());
         mirrorEntity.setPort(connection.getPort());
+        mirrorEntity.setActive(true);
 
         this.mirrorRepository.save(mirrorEntity);
 

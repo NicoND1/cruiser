@@ -28,12 +28,17 @@ public class PlayerControllerV1Impl extends AbstractController implements Player
     public PlayerControllerV1Impl(PlayerFindService findService, PlayerService service) {
         this.findService = findService;
         this.service = service;
-        log.info("Yo we loadddding");
     }
 
     @Override
     public HttpResponse<PlayerDto> find(@NotNull UUID id) {
         PlayerEntity playerEntity = this.findService.find(id).orElseThrow(EntityNotFoundException::new);
+        return response(playerEntity, PlayerDto::of, HttpResponse::ok);
+    }
+
+    @Override
+    public HttpResponse<PlayerDto> find(@NotNull String name) {
+        PlayerEntity playerEntity = this.findService.find(name).orElseThrow(EntityNotFoundException::new);
         return response(playerEntity, PlayerDto::of, HttpResponse::ok);
     }
 

@@ -56,12 +56,21 @@ dependencies {
 
 application {
     mainClass = "net.skydiverlabs.cruiser.Application"
+    applicationDefaultJvmArgs = ["-Dapp.version=${project.version}"]
 }
+
+processResources {
+    filesMatching('**/application.yml') {
+        filter {
+            it.replace('%APP_VERSION_TOKEN%', version)
+        }
+    }
+}
+
 java {
     sourceCompatibility = JavaVersion.toVersion("21")
     targetCompatibility = JavaVersion.toVersion("21")
 }
-
 
 graalvmNative.toolchainDetection = false
 
@@ -90,7 +99,6 @@ micronaut {
         configurationProperties.put("micronaut.security.jwks.enabled", "false")
     }
 }
-
 
 /*tasks.named("dockerfileNative") {
     jdkVersion = "21"
