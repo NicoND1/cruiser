@@ -1,6 +1,8 @@
 package net.skydiverlabs.cruiser.player.domain.wallet;
 
 import com.google.common.base.Preconditions;
+import io.micronaut.core.annotation.Introspected;
+import io.micronaut.serde.annotation.Serdeable;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;
@@ -12,6 +14,8 @@ import java.util.UUID;
 @AllArgsConstructor
 @NoArgsConstructor
 @Schema(name = "Currency", description = "Currency (DTO)")
+@Serdeable
+@Introspected
 public class CurrencyDto implements Currency {
     private UUID id;
     private String name;
@@ -23,9 +27,9 @@ public class CurrencyDto implements Currency {
         }
 
         return new CurrencyDto(
-                currency.getId(),
-                currency.getName(),
-                currency.getAmount()
+            currency.getId(),
+            currency.getName(),
+            currency.getAmount()
         );
     }
 

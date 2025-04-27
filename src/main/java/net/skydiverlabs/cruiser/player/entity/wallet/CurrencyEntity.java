@@ -1,6 +1,11 @@
 package net.skydiverlabs.cruiser.player.entity.wallet;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
@@ -16,7 +21,7 @@ import java.util.UUID;
 @ToString
 public class CurrencyEntity implements Currency {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
     @Column(nullable = false)
@@ -36,5 +41,7 @@ public class CurrencyEntity implements Currency {
     }
 
     @Override
-    public long getAmount(){ return this.amount; }
+    public long getAmount() {
+        return this.amount;
+    }
 }

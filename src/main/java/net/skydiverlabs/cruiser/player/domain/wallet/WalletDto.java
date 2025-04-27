@@ -1,6 +1,8 @@
 package net.skydiverlabs.cruiser.player.domain.wallet;
 
 import com.google.common.base.Preconditions;
+import io.micronaut.core.annotation.Introspected;
+import io.micronaut.serde.annotation.Serdeable;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;
@@ -13,10 +15,12 @@ import java.util.UUID;
 @AllArgsConstructor
 @NoArgsConstructor
 @Schema(name = "Wallet", description = "Wallet (DTO)")
+@Serdeable
+@Introspected
 public class WalletDto implements Wallet {
 
     private UUID id;
-    private List<Currency> currencies;
+    private List<CurrencyDto> currencies;
 
     public static @Nullable WalletDto ofNullable(@Nullable Wallet wallet) {
         if (wallet == null) {
@@ -24,8 +28,8 @@ public class WalletDto implements Wallet {
         }
 
         return new WalletDto(
-                wallet.getId(),
-                wallet.getCurrencies()
+            wallet.getId(),
+            wallet.getCurrencies().stream().map(CurrencyDto::of).toList()
         );
     }
 
@@ -37,7 +41,7 @@ public class WalletDto implements Wallet {
     @Override
     @Schema(description = "Currencies")
     public @NotNull List<Currency> getCurrencies() {
-        return this.currencies;
+        return this.currencies.stream().map(Currency.class::cast).toList();
     }
 
     @Override

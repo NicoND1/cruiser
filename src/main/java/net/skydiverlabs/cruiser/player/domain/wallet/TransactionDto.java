@@ -1,6 +1,7 @@
 package net.skydiverlabs.cruiser.player.domain.wallet;
 
 import com.google.common.base.Preconditions;
+import io.micronaut.serde.annotation.Serdeable;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;
@@ -13,6 +14,7 @@ import java.util.UUID;
 @AllArgsConstructor
 @NoArgsConstructor
 @Schema(name = "Transaction", description = "Transaction (DTO)")
+@Serdeable
 public class TransactionDto implements Transaction {
 
     private UUID id;

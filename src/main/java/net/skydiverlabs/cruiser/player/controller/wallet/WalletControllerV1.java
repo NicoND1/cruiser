@@ -1,8 +1,8 @@
 package net.skydiverlabs.cruiser.player.controller.wallet;
 
 import io.micronaut.http.HttpResponse;
+import io.micronaut.http.annotation.Controller;
 import jakarta.inject.Inject;
-import jakarta.inject.Singleton;
 import jakarta.persistence.EntityNotFoundException;
 import net.skydiverlabs.cruiser.controller.AbstractController;
 import net.skydiverlabs.cruiser.player.domain.wallet.Transaction;
@@ -16,7 +16,7 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.UUID;
 
-@Singleton
+@Controller("/wallet")
 public class WalletControllerV1 extends AbstractController implements WalletController {
     private final WalletFindService walletFindService;
     private final WalletService walletService;
@@ -42,11 +42,11 @@ public class WalletControllerV1 extends AbstractController implements WalletCont
     @Override
     public HttpResponse<TransactionDto> create(@NotNull TransactionRequest request) {
         Transaction transaction = this.walletService.newTransaction(
-                request.getWalletId(),
-                request.getReference(),
-                request.getCurrencyName(),
-                request.getAmount(),
-                request.getCause()
+            request.getWalletId(),
+            request.getReference(),
+            request.getCurrencyName(),
+            request.getAmount(),
+            request.getCause()
         );
         return response(transaction, TransactionDto::of, HttpResponse::ok);
     }

@@ -18,6 +18,9 @@ jpa:
 micronaut:
   application:
     name: cruiser
+  serde:
+    serialization:
+      inclusion: always
   security:
     authentication: bearer
     token:

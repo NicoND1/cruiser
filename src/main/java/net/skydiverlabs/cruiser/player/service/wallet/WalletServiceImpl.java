@@ -2,6 +2,7 @@ package net.skydiverlabs.cruiser.player.service.wallet;
 
 import io.micronaut.http.HttpStatus;
 import io.micronaut.http.exceptions.HttpStatusException;
+import io.micronaut.transaction.annotation.Transactional;
 import jakarta.inject.Inject;
 import jakarta.inject.Singleton;
 import jakarta.persistence.EntityNotFoundException;
@@ -27,6 +28,7 @@ public class WalletServiceImpl implements WalletService {
     }
 
     @Override
+    @Transactional
     public @NotNull Transaction newTransaction(@NotNull UUID walletId, @NotNull String reference, @NotNull String currencyName, long amount, @NotNull String cause) {
         WalletEntity wallet = this.walletFindService.find(walletId).orElseThrow(EntityNotFoundException::new);
 
