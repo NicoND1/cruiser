@@ -18,7 +18,7 @@ import java.util.UUID;
 public class InventorySlotDto implements InventorySlot {
     private UUID id;
     private int index;
-    private InventoryItemDto item;
+    private UUID itemId;
 
     public static @Nullable InventorySlotDto ofNullable(@Nullable InventorySlot slot) {
         if (slot == null) {
@@ -28,7 +28,7 @@ public class InventorySlotDto implements InventorySlot {
         return new InventorySlotDto(
             slot.getId(),
             slot.getIndex(),
-            InventoryItemDto.ofNullable(slot.getItem())
+            slot.getItemId()
         );
     }
 

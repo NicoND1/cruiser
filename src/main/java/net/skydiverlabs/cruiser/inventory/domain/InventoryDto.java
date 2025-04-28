@@ -17,8 +17,15 @@ import java.util.UUID;
 @NoArgsConstructor
 public class InventoryDto implements Inventory {
     private UUID id;
-    private int maxSize;
+    private Collection<InventoryItemDto> items;
     private Collection<InventorySlotDto> slots;
+
+    @Override
+    public @NotNull Collection<InventoryItem> getItems() {
+        return this.items.stream()
+            .map(InventoryItem.class::cast)
+            .toList();
+    }
 
     @Override
     public @NotNull Collection<InventorySlot> getSlots() {
@@ -34,7 +41,9 @@ public class InventoryDto implements Inventory {
 
         return new InventoryDto(
             inventory.getId(),
-            inventory.getMaxSize(),
+            inventory.getItems().stream()
+                .map(InventoryItemDto::of)
+                .toList(),
             inventory.getSlots().stream()
                 .map(InventorySlotDto::of)
                 .toList()
