@@ -12,6 +12,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import net.skydiverlabs.cruiser.inventory.domain.InventoryDto;
 import net.skydiverlabs.cruiser.inventory.domain.InventoryItemDto;
+import net.skydiverlabs.cruiser.inventory.domain.InventorySlotDto;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.UUID;
@@ -34,46 +35,46 @@ public interface InventoryControllerV1 {
         @NotNull @PathVariable UUID playerId
     );
 
-    @Post("/{id}/items/{type}")
+    @Post("/{id}/items/{name}")
     @Transactional
-    @ApiResponse(content = @Content(mediaType = "application/json", schema = @Schema(implementation = InventoryDto.class)))
+    @ApiResponse(content = @Content(mediaType = "application/json", schema = @Schema(implementation = InventoryItemDto.class)))
     HttpResponse<InventoryItemDto> addItem(
         @NotNull @PathVariable UUID id,
-        @NotNull @PathVariable String type,
+        @NotNull @PathVariable String name,
         @NotNull @Body Integer amount
     );
 
-    @Delete("/{id}/items/{type}")
+    @Delete("/{id}/items/{name}")
     @Transactional
-    @ApiResponse(content = @Content(mediaType = "application/json", schema = @Schema(implementation = InventoryDto.class)))
-    HttpResponse<Void> removeItem(
+    @ApiResponse(content = @Content(mediaType = "application/json", schema = @Schema(implementation = InventoryItemDto.class)))
+    HttpResponse<InventoryItemDto> removeItem(
         @NotNull @PathVariable UUID id,
-        @NotNull @PathVariable String type
+        @NotNull @PathVariable String name
     );
 
-    @Post("/{id}/items/{type}/amount")
+    @Post("/{id}/items/{name}/amount")
     @Transactional
     @ApiResponse(content = @Content(mediaType = "application/json", schema = @Schema(implementation = InventoryDto.class)))
-    HttpResponse<Void> setItemAmount(
+    HttpResponse<InventoryItemDto> setItemAmount(
         @NotNull @PathVariable UUID id,
-        @NotNull @PathVariable String type,
+        @NotNull @PathVariable String name,
         @NotNull @Body Integer amount
     );
 
-    @Post("/{id}/items/{type}/equip")
+    @Post("/{id}/items/{name}/equip")
     @Transactional
-    @ApiResponse(content = @Content(mediaType = "application/json", schema = @Schema(implementation = InventoryDto.class)))
-    HttpResponse<Void> equip(
+    @ApiResponse(content = @Content(mediaType = "application/json", schema = @Schema(implementation = InventorySlotDto.class)))
+    HttpResponse<InventorySlotDto> equip(
         @NotNull @PathVariable UUID id,
-        @NotNull @PathVariable String type,
+        @NotNull @PathVariable String name,
         @NotNull @Body Integer slotIndex
     );
 
-    @Post("/{id}/items/{type}/unequip")
+    @Post("/{id}/items/{name}/unequip")
     @Transactional
-    @ApiResponse(content = @Content(mediaType = "application/json", schema = @Schema(implementation = InventoryDto.class)))
-    HttpResponse<Void> unequipItem(
+    @ApiResponse(content = @Content(mediaType = "application/json", schema = @Schema(implementation = InventorySlotDto.class)))
+    HttpResponse<InventorySlotDto> unequipItem(
         @NotNull @PathVariable UUID id,
-        @NotNull @PathVariable String type
+        @NotNull @PathVariable String name
     );
 }

@@ -26,7 +26,7 @@ public class InventoryItemEntity implements InventoryItem {
     private UUID id;
 
     @Column(nullable = false)
-    private String type;
+    private String name;
 
     @Column(nullable = false)
     private int amount;
@@ -37,8 +37,8 @@ public class InventoryItemEntity implements InventoryItem {
     }
 
     @Override
-    public @NotNull String getType() {
-        return this.type;
+    public @NotNull String getName() {
+        return this.name;
     }
 
     @Override

@@ -16,7 +16,7 @@ import java.util.UUID;
 @NoArgsConstructor
 public class InventoryItemDto implements InventoryItem {
     private UUID id;
-    private String type;
+    private String name;
     private int amount;
 
     public static @Nullable InventoryItemDto ofNullable(@Nullable InventoryItem item) {
@@ -26,7 +26,7 @@ public class InventoryItemDto implements InventoryItem {
 
         return new InventoryItemDto(
             item.getId(),
-            item.getType(),
+            item.getName(),
             item.getAmount()
         );
     }

@@ -57,24 +57,24 @@ public class InventoryEntity implements Inventory {
         return this.items;
     }
 
-    public @NotNull InventoryItemEntity addItem(@NotNull String type, int amount) {
+    public @NotNull InventoryItemEntity addItem(@NotNull String name, int amount) {
         for (InventoryItemEntity item : this.items) {
-            if (item.getType().equals(type)) {
+            if (item.getName().equals(name)) {
                 item.setAmount(item.getAmount() + amount);
                 return item;
             }
         }
 
         InventoryItemEntity item = new InventoryItemEntity();
-        item.setType(type);
+        item.setName(name);
         item.setAmount(amount);
         this.items.add(item);
         return item;
     }
 
-    public @NotNull Optional<InventoryItemEntity> findItem(@NotNull String type) {
+    public @NotNull Optional<InventoryItemEntity> findItem(@NotNull String name) {
         return this.items.stream()
-            .filter(item -> item.getType().equals(type))
+            .filter(item -> item.getName().equals(name))
             .findFirst();
     }
 
@@ -97,5 +97,9 @@ public class InventoryEntity implements Inventory {
         return this.slots.stream()
             .filter(s -> s.getIndex() == index)
             .findFirst();
+    }
+
+    public PlayerEntity getOwningPlayer() {
+        return owningPlayer;
     }
 }
