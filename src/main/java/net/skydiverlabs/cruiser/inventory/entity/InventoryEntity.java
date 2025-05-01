@@ -57,24 +57,24 @@ public class InventoryEntity implements Inventory {
         return this.items;
     }
 
-    public @NotNull InventoryItemEntity addItem(@NotNull String name, int amount) {
-        for (InventoryItemEntity item : this.items) {
-            if (item.getName().equals(name)) {
-                item.setAmount(item.getAmount() + amount);
-                return item;
+    public @NotNull InventoryItemEntity addItem(@NotNull ItemEntity item, int amount) {
+        for (InventoryItemEntity inventoryItem : this.items) {
+            if (inventoryItem.getItem().getId().equals(item.getId())) {
+                inventoryItem.setAmount(inventoryItem.getAmount() + amount);
+                return inventoryItem;
             }
         }
 
-        InventoryItemEntity item = new InventoryItemEntity();
-        item.setName(name);
-        item.setAmount(amount);
-        this.items.add(item);
-        return item;
+        InventoryItemEntity inventoryItem = new InventoryItemEntity();
+        inventoryItem.setItem(item);
+        inventoryItem.setAmount(amount);
+        this.items.add(inventoryItem);
+        return inventoryItem;
     }
 
     public @NotNull Optional<InventoryItemEntity> findItem(@NotNull String name) {
         return this.items.stream()
-            .filter(item -> item.getName().equals(name))
+            .filter(item -> item.getItem().getUnityName().equals(name))
             .findFirst();
     }
 

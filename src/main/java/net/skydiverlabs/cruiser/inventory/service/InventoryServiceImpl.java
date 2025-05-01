@@ -12,6 +12,7 @@ import net.skydiverlabs.cruiser.inventory.entity.InventoryEntity;
 import net.skydiverlabs.cruiser.inventory.entity.InventoryItemEntity;
 import net.skydiverlabs.cruiser.inventory.entity.InventoryRepository;
 import net.skydiverlabs.cruiser.inventory.entity.InventorySlotEntity;
+import net.skydiverlabs.cruiser.inventory.entity.ItemEntity;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.UUID;
@@ -24,11 +25,13 @@ import java.util.concurrent.atomic.AtomicReference;
 public class InventoryServiceImpl implements InventoryService {
     private final InventoryFindService findService;
     private final InventoryRepository repository;
+    private final ItemFindService itemFindService;
 
     @Inject
-    public InventoryServiceImpl(InventoryFindService findService, InventoryRepository repository) {
+    public InventoryServiceImpl(InventoryFindService findService, InventoryRepository repository, ItemFindService itemFindService) {
         this.findService = findService;
         this.repository = repository;
+        this.itemFindService = itemFindService;
     }
 
     @Override
@@ -42,9 +45,10 @@ public class InventoryServiceImpl implements InventoryService {
                 this.repository.save(inventory);
                 return item;
             }).orElseGet(() -> {
-                InventoryItemEntity item = inventory.addItem(name, amount);
+                ItemEntity item = this.itemFindService.findByUnityName(name).orElseThrow(EntityNotFoundException::new);
+                InventoryItemEntity inventoryItem = inventory.addItem(item, amount);
                 this.repository.save(inventory);
-                return item;
+                return inventoryItem;
             });
     }
 

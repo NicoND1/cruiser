@@ -11,7 +11,9 @@ import net.skydiverlabs.cruiser.inventory.entity.ItemRepository;
 import net.skydiverlabs.cruiser.inventory.entity.ItemStatEntity;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.ArrayList;
 import java.util.Collection;
+import java.util.List;
 
 @Singleton
 public class ItemServiceImpl implements ItemService {
@@ -27,23 +29,33 @@ public class ItemServiceImpl implements ItemService {
     @Override
     @Transactional
     public @NotNull Item addItem(@NotNull String unityName, @NotNull String description, int price, int weight, Collection<ItemStat> itemStats) {
-        ItemEntity item = itemFindService.findByUnityName(unityName).orElseGet(ItemEntity::new);
+        ItemEntity item = this.itemFindService.findByUnityName(unityName).orElseGet(ItemEntity::new);
 
         item.setUnityName(unityName);
         item.setDescription(description);
         item.setPrice(price);
         item.setWeight(weight);
+        applyStats(item, itemStats);
 
-        item.setItemStats(itemStats.stream().map(itemStat -> {
+        this.itemRepository.save(item);
+        return item;
+    }
+
+    private void applyStats(ItemEntity item, Collection<ItemStat> itemStats) {
+        List<ItemStatEntity> stats = item.getItemStatEntities();
+        if (stats == null) {
+            stats = new ArrayList<>();
+            item.setItemStats(stats);
+        }
+        stats.clear();
+
+        stats.addAll(itemStats.stream().map(itemStat -> {
             ItemStatEntity itemStatEntity = new ItemStatEntity();
             itemStatEntity.setName(itemStat.getName());
             itemStatEntity.setValue(itemStat.getValue());
 
             return itemStatEntity;
         }).toList());
-
-        this.itemRepository.save(item);
-        return item;
     }
 
     @Override

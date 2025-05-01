@@ -5,10 +5,12 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import net.skydiverlabs.cruiser.inventory.domain.InventoryItem;
+import net.skydiverlabs.cruiser.inventory.domain.Item;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.UUID;
@@ -25,8 +27,8 @@ public class InventoryItemEntity implements InventoryItem {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
-    @Column(nullable = false)
-    private String name;
+    @ManyToOne
+    private ItemEntity item;
 
     @Column(nullable = false)
     private int amount;
@@ -37,8 +39,8 @@ public class InventoryItemEntity implements InventoryItem {
     }
 
     @Override
-    public @NotNull String getName() {
-        return this.name;
+    public @NotNull Item getItem() {
+        return this.item;
     }
 
     @Override

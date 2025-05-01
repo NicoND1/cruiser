@@ -18,7 +18,7 @@ import java.util.UUID;
 @Serdeable
 public class InventoryItemDto implements InventoryItem {
     private UUID id;
-    private String name;
+    private ItemDto item;
     private int amount;
 
     public static @Nullable InventoryItemDto ofNullable(@Nullable InventoryItem item) {
@@ -28,7 +28,7 @@ public class InventoryItemDto implements InventoryItem {
 
         return new InventoryItemDto(
             item.getId(),
-            item.getName(),
+            ItemDto.of(item.getItem()),
             item.getAmount()
         );
     }

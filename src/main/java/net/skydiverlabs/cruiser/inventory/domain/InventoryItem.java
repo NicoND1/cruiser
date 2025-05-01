@@ -7,7 +7,7 @@ import org.jetbrains.annotations.NotNull;
  * @author Nico_ND1
  */
 public interface InventoryItem extends Identifiable {
-    @NotNull String getName();
+    @NotNull Item getItem();
 
     int getAmount();
 
