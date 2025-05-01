@@ -1,5 +1,6 @@
 package net.skydiverlabs.cruiser.inventory.domain;
 
+import io.micronaut.serde.annotation.Serdeable;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -14,6 +15,7 @@ import java.util.UUID;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
+@Serdeable
 public class InventoryItemDto implements InventoryItem {
     private UUID id;
     private String name;
