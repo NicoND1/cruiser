@@ -9,5 +9,5 @@ import java.util.UUID;
 
 @Repository
 public interface ItemRepository extends JpaRepository<ItemEntity, UUID> {
-    @NotNull Optional<ItemEntity> findItemByUnityName(@NotNull String unityName);
+    @NotNull Optional<ItemEntity> findByUnityName(@NotNull String unityName);
 }

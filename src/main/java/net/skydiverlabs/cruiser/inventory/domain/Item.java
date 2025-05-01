@@ -14,5 +14,5 @@ public interface Item extends Identifiable {
 
     int getWeight();
 
-    @NotNull Collection<ItemStat> getItemStats();
+    @NotNull Collection<ItemStat> getStats();
 }

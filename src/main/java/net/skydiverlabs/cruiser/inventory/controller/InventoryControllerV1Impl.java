@@ -4,6 +4,7 @@ import io.micronaut.http.HttpResponse;
 import io.micronaut.http.annotation.Controller;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityNotFoundException;
+import lombok.extern.log4j.Log4j2;
 import net.skydiverlabs.cruiser.controller.AbstractController;
 import net.skydiverlabs.cruiser.inventory.domain.InventoryDto;
 import net.skydiverlabs.cruiser.inventory.domain.InventoryItem;
@@ -20,6 +21,7 @@ import java.util.UUID;
  * @author Nico_ND1
  */
 @Controller("/inventory")
+@Log4j2
 public class InventoryControllerV1Impl extends AbstractController implements InventoryControllerV1 {
     private final InventoryFindService inventoryFindService;
     private final InventoryService inventoryService;
@@ -39,6 +41,8 @@ public class InventoryControllerV1Impl extends AbstractController implements Inv
     @Override
     public HttpResponse<InventoryDto> findByPlayer(@NotNull UUID playerId) {
         InventoryEntity inventory = this.inventoryFindService.findByPlayer(playerId).orElseThrow(EntityNotFoundException::new);
+        log.info("Inventory found: {}", inventory.getId());
+        log.info("Inventory dto: {}", InventoryDto.of(inventory).getId());
         return response(inventory, InventoryDto::of, HttpResponse::ok);
     }
 

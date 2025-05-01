@@ -3,6 +3,7 @@ package net.skydiverlabs.cruiser.mirror.service;
 import jakarta.inject.Inject;
 import jakarta.inject.Singleton;
 import jakarta.persistence.EntityNotFoundException;
+import lombok.extern.log4j.Log4j2;
 import net.skydiverlabs.cruiser.mirror.domain.Mirror;
 import net.skydiverlabs.cruiser.mirror.domain.MirrorConnection;
 import net.skydiverlabs.cruiser.mirror.domain.MirrorConnectionDto;
@@ -19,6 +20,7 @@ import java.util.Date;
  * @author Nico_ND1
  */
 @Singleton
+@Log4j2
 public class MirrorAuthenticateServiceV1 implements MirrorAuthenticateService {
     private final MirrorRepository mirrorRepository;
     private final SessionFindService sessionFindService;
@@ -31,6 +33,7 @@ public class MirrorAuthenticateServiceV1 implements MirrorAuthenticateService {
 
     @Override
     public @NotNull Mirror authenticateServer(@NotNull MirrorConnection connection) {
+        log.info("Authenticating server: " + connection.getHost() + ":" + connection.getPort());
         MirrorEntity mirrorEntity = new MirrorEntity();
         mirrorEntity.setLastUpdate(new Date());
         mirrorEntity.setHost(connection.getHost());

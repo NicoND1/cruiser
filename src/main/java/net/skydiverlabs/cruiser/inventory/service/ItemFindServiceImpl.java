@@ -25,6 +25,6 @@ public class ItemFindServiceImpl implements ItemFindService {
 
     @Override
     public @NotNull Optional<ItemEntity> findByUnityName(@NotNull String unityName) {
-        return this.itemRepository.findItemByUnityName(unityName);
+        return this.itemRepository.findByUnityName(unityName);
     }
 }

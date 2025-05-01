@@ -70,7 +70,7 @@ public class ItemEntity implements Item {
     }
 
     @Override
-    public @NotNull Collection<ItemStat> getItemStats() {
+    public @NotNull Collection<ItemStat> getStats() {
         return this.itemStats.stream().map(ItemStat.class::cast).toList();
     }
 

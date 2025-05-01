@@ -1,8 +1,8 @@
 package net.skydiverlabs.cruiser.inventory.domain;
 
 import com.google.common.base.Preconditions;
+import io.micronaut.serde.annotation.Serdeable;
 import lombok.AllArgsConstructor;
-import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -12,9 +12,9 @@ import java.util.UUID;
 /**
  * @author Nico_ND1
  */
-@Data
 @AllArgsConstructor
 @NoArgsConstructor
+@Serdeable
 public class InventorySlotDto implements InventorySlot {
     private UUID id;
     private int index;
@@ -35,5 +35,20 @@ public class InventorySlotDto implements InventorySlot {
     public static @NotNull InventorySlotDto of(@NotNull InventorySlot slot) {
         Preconditions.checkNotNull(slot);
         return ofNullable(slot);
+    }
+
+    @Override
+    public @NotNull UUID getId() {
+        return this.id;
+    }
+
+    @Override
+    public int getIndex() {
+        return this.index;
+    }
+
+    @Override
+    public @Nullable UUID getItemId() {
+        return this.itemId;
     }
 }

@@ -2,7 +2,6 @@ package net.skydiverlabs.cruiser.inventory.domain;
 
 import io.micronaut.serde.annotation.Serdeable;
 import lombok.AllArgsConstructor;
-import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -12,7 +11,6 @@ import java.util.UUID;
 /**
  * @author Nico_ND1
  */
-@Data
 @AllArgsConstructor
 @NoArgsConstructor
 @Serdeable
@@ -35,5 +33,20 @@ public class InventoryItemDto implements InventoryItem {
 
     public static @NotNull InventoryItemDto of(@NotNull InventoryItem item) {
         return ofNullable(item);
+    }
+
+    @Override
+    public @NotNull UUID getId() {
+        return this.id;
+    }
+
+    @Override
+    public @NotNull ItemDto getItem() {
+        return this.item;
+    }
+
+    @Override
+    public int getAmount() {
+        return this.amount;
     }
 }
