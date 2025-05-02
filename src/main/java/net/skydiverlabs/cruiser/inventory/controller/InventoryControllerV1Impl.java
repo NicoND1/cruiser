@@ -41,8 +41,6 @@ public class InventoryControllerV1Impl extends AbstractController implements Inv
     @Override
     public HttpResponse<InventoryDto> findByPlayer(@NotNull UUID playerId) {
         InventoryEntity inventory = this.inventoryFindService.findByPlayer(playerId).orElseThrow(EntityNotFoundException::new);
-        log.info("Inventory found: {}", inventory.getId());
-        log.info("Inventory dto: {}", InventoryDto.of(inventory).getId());
         return response(inventory, InventoryDto::of, HttpResponse::ok);
     }
 

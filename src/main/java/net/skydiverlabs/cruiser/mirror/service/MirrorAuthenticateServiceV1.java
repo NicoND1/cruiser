@@ -33,7 +33,7 @@ public class MirrorAuthenticateServiceV1 implements MirrorAuthenticateService {
 
     @Override
     public @NotNull Mirror authenticateServer(@NotNull MirrorConnection connection) {
-        log.info("Authenticating server: " + connection.getHost() + ":" + connection.getPort());
+        log.info("Authenticating server: {}:{}", connection.getHost(), connection.getPort());
         MirrorEntity mirrorEntity = new MirrorEntity();
         mirrorEntity.setLastUpdate(new Date());
         mirrorEntity.setHost(connection.getHost());
