@@ -12,11 +12,13 @@ import net.skydiverlabs.beater.inventory.domain.InventoryDto;
 import net.skydiverlabs.beater.inventory.domain.InventoryItem;
 import net.skydiverlabs.beater.inventory.domain.InventoryItemDto;
 import net.skydiverlabs.beater.inventory.domain.InventorySlotDto;
+import net.skydiverlabs.beater.inventory.domain.ItemDto;
 import net.skydiverlabs.cruiser.inventory.entity.InventoryEntity;
 import net.skydiverlabs.cruiser.inventory.service.InventoryFindService;
 import net.skydiverlabs.cruiser.inventory.service.InventoryService;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.List;
 import java.util.UUID;
 
 /**
@@ -45,6 +47,13 @@ public class InventoryControllerV1Impl extends AbstractController implements Inv
     public HttpResponse<InventoryDto> findByPlayer(@NotNull UUID playerId) {
         InventoryEntity inventory = this.inventoryFindService.findByPlayer(playerId).orElseThrow(EntityNotFoundException::new);
         return response(inventory, InventoryDto::of, HttpResponse::ok);
+    }
+
+    @Override
+    public HttpResponse<List<ItemDto>> getAllItems() {
+        return HttpResponse.ok(this.inventoryFindService.getAllItems().stream()
+            .map(ItemDto::of)
+            .toList());
     }
 
     @Override

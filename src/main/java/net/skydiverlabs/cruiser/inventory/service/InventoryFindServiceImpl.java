@@ -5,11 +5,14 @@ import jakarta.inject.Singleton;
 import jakarta.persistence.EntityNotFoundException;
 import net.skydiverlabs.cruiser.inventory.entity.InventoryEntity;
 import net.skydiverlabs.cruiser.inventory.entity.InventoryRepository;
+import net.skydiverlabs.cruiser.inventory.entity.ItemEntity;
+import net.skydiverlabs.cruiser.inventory.entity.ItemRepository;
 import net.skydiverlabs.cruiser.player.entity.PlayerEntity;
 import net.skydiverlabs.cruiser.player.service.PlayerFindService;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -19,11 +22,13 @@ import java.util.UUID;
 @Singleton
 public class InventoryFindServiceImpl implements InventoryFindService {
     private final InventoryRepository inventoryRepository;
+    private final ItemRepository itemRepository;
     private final PlayerFindService playerFindService;
 
     @Inject
-    public InventoryFindServiceImpl(InventoryRepository inventoryRepository, PlayerFindService playerFindService) {
+    public InventoryFindServiceImpl(InventoryRepository inventoryRepository, ItemRepository itemRepository, PlayerFindService playerFindService) {
         this.inventoryRepository = inventoryRepository;
+        this.itemRepository = itemRepository;
         this.playerFindService = playerFindService;
     }
 
@@ -45,5 +50,10 @@ public class InventoryFindServiceImpl implements InventoryFindService {
             this.inventoryRepository.save(inventory);
             return Optional.of(inventory);
         });
+    }
+
+    @Override
+    public @NotNull List<ItemEntity> getAllItems() {
+        return this.itemRepository.findAll();
     }
 }
