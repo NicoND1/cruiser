@@ -2,9 +2,10 @@ package net.skydiverlabs.cruiser.mirror.controller;
 
 import io.micronaut.http.HttpResponse;
 import io.micronaut.http.annotation.Controller;
+import io.micronaut.security.annotation.Secured;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityNotFoundException;
-import net.skydiverlabs.cruiser.controller.AbstractController;
+import net.skydiverlabs.beater.controller.AbstractController;
 import net.skydiverlabs.cruiser.mirror.domain.Mirror;
 import net.skydiverlabs.cruiser.mirror.domain.MirrorConnectionDto;
 import net.skydiverlabs.cruiser.mirror.domain.MirrorDto;
@@ -22,6 +23,7 @@ import java.util.UUID;
  */
 // TODO: Only callable for a mirror (authentication)?
 @Controller("/mirror")
+@Secured("ROLE_API")
 public class MirrorControllerV1Impl extends AbstractController implements MirrorControllerV1 {
     private final MirrorPingService pingService;
     private final MirrorAuthenticateService authenticateService;

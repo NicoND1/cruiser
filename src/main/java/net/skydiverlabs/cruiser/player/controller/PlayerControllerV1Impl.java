@@ -3,13 +3,13 @@ package net.skydiverlabs.cruiser.player.controller;
 import io.micronaut.http.HttpResponse;
 import io.micronaut.http.annotation.Controller;
 import io.micronaut.security.annotation.Secured;
-import io.micronaut.security.rules.SecurityRule;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.extern.log4j.Log4j2;
-import net.skydiverlabs.cruiser.controller.AbstractController;
-import net.skydiverlabs.cruiser.player.domain.Player;
-import net.skydiverlabs.cruiser.player.domain.PlayerDto;
+import net.skydiverlabs.beater.controller.AbstractController;
+import net.skydiverlabs.beater.player.controller.PlayerControllerV1;
+import net.skydiverlabs.beater.player.domain.Player;
+import net.skydiverlabs.beater.player.domain.PlayerDto;
 import net.skydiverlabs.cruiser.player.entity.PlayerEntity;
 import net.skydiverlabs.cruiser.player.service.PlayerFindService;
 import net.skydiverlabs.cruiser.player.service.PlayerService;
@@ -21,6 +21,7 @@ import java.util.UUID;
  * @author Nico_ND1
  */
 @Controller("/player")
+@Secured("ROLE_API")
 @Log4j2
 public class PlayerControllerV1Impl extends AbstractController implements PlayerControllerV1 {
     private final PlayerFindService findService;

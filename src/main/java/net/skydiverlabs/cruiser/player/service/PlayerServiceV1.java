@@ -4,7 +4,7 @@ import io.micronaut.http.HttpStatus;
 import io.micronaut.http.exceptions.HttpStatusException;
 import jakarta.inject.Singleton;
 import lombok.extern.log4j.Log4j2;
-import net.skydiverlabs.cruiser.player.domain.Player;
+import net.skydiverlabs.beater.player.domain.Player;
 import net.skydiverlabs.cruiser.player.domain.platform.PlatformLink;
 import net.skydiverlabs.cruiser.player.entity.PlayerEntity;
 import net.skydiverlabs.cruiser.player.entity.PlayerRepository;

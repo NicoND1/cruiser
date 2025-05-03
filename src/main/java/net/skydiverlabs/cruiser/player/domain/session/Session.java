@@ -1,8 +1,8 @@
 package net.skydiverlabs.cruiser.player.domain.session;
 
-import net.skydiverlabs.cruiser.domain.Identifiable;
+import net.skydiverlabs.beater.domain.Identifiable;
 import net.skydiverlabs.cruiser.mirror.domain.MirrorConnection;
-import net.skydiverlabs.cruiser.player.domain.Player;
+import net.skydiverlabs.beater.player.domain.Player;
 import org.jetbrains.annotations.NotNull;
 
 /**

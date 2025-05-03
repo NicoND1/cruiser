@@ -1,6 +1,6 @@
 package net.skydiverlabs.cruiser.mirror.service;
 
-import net.skydiverlabs.cruiser.player.domain.Player;
+import net.skydiverlabs.beater.player.domain.Player;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;

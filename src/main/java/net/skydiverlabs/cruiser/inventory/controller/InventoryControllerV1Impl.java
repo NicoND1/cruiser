@@ -2,14 +2,16 @@ package net.skydiverlabs.cruiser.inventory.controller;
 
 import io.micronaut.http.HttpResponse;
 import io.micronaut.http.annotation.Controller;
+import io.micronaut.security.annotation.Secured;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.extern.log4j.Log4j2;
-import net.skydiverlabs.cruiser.controller.AbstractController;
-import net.skydiverlabs.cruiser.inventory.domain.InventoryDto;
-import net.skydiverlabs.cruiser.inventory.domain.InventoryItem;
-import net.skydiverlabs.cruiser.inventory.domain.InventoryItemDto;
-import net.skydiverlabs.cruiser.inventory.domain.InventorySlotDto;
+import net.skydiverlabs.beater.controller.AbstractController;
+import net.skydiverlabs.beater.inventory.controller.InventoryControllerV1;
+import net.skydiverlabs.beater.inventory.domain.InventoryDto;
+import net.skydiverlabs.beater.inventory.domain.InventoryItem;
+import net.skydiverlabs.beater.inventory.domain.InventoryItemDto;
+import net.skydiverlabs.beater.inventory.domain.InventorySlotDto;
 import net.skydiverlabs.cruiser.inventory.entity.InventoryEntity;
 import net.skydiverlabs.cruiser.inventory.service.InventoryFindService;
 import net.skydiverlabs.cruiser.inventory.service.InventoryService;
@@ -21,6 +23,7 @@ import java.util.UUID;
  * @author Nico_ND1
  */
 @Controller("/inventory")
+@Secured("ROLE_API")
 @Log4j2
 public class InventoryControllerV1Impl extends AbstractController implements InventoryControllerV1 {
     private final InventoryFindService inventoryFindService;

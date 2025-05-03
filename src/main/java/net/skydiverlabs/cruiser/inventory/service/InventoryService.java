@@ -1,7 +1,7 @@
 package net.skydiverlabs.cruiser.inventory.service;
 
-import net.skydiverlabs.cruiser.inventory.domain.InventoryItem;
-import net.skydiverlabs.cruiser.inventory.domain.InventorySlot;
+import net.skydiverlabs.beater.inventory.domain.InventoryItem;
+import net.skydiverlabs.beater.inventory.domain.InventorySlot;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.UUID;

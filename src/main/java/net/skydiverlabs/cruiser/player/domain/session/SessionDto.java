@@ -7,8 +7,8 @@ import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;
 import net.skydiverlabs.cruiser.mirror.domain.MirrorConnection;
 import net.skydiverlabs.cruiser.mirror.domain.MirrorConnectionDto;
-import net.skydiverlabs.cruiser.player.domain.Player;
-import net.skydiverlabs.cruiser.player.domain.PlayerDto;
+import net.skydiverlabs.beater.player.domain.Player;
+import net.skydiverlabs.beater.player.domain.PlayerDto;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 

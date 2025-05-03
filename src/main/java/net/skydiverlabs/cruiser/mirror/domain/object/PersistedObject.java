@@ -1,6 +1,6 @@
 package net.skydiverlabs.cruiser.mirror.domain.object;
 
-import net.skydiverlabs.cruiser.domain.Identifiable;
+import net.skydiverlabs.beater.domain.Identifiable;
 import org.jetbrains.annotations.NotNull;
 
 /**

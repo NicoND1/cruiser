@@ -11,7 +11,7 @@ import lombok.extern.log4j.Log4j2;
 import net.skydiverlabs.cruiser.mirror.domain.Mirror;
 import net.skydiverlabs.cruiser.mirror.domain.MirrorConnectionDto;
 import net.skydiverlabs.cruiser.mirror.service.MirrorFindService;
-import net.skydiverlabs.cruiser.player.domain.Player;
+import net.skydiverlabs.beater.player.domain.Player;
 import net.skydiverlabs.cruiser.player.domain.session.Session;
 import net.skydiverlabs.cruiser.player.domain.session.Session.State;
 import net.skydiverlabs.cruiser.player.entity.PlayerEntity;

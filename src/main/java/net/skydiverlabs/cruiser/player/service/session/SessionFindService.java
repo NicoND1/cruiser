@@ -1,6 +1,6 @@
 package net.skydiverlabs.cruiser.player.service.session;
 
-import net.skydiverlabs.cruiser.player.domain.Player;
+import net.skydiverlabs.beater.player.domain.Player;
 import net.skydiverlabs.cruiser.player.entity.session.SessionEntity;
 import org.jetbrains.annotations.NotNull;
 

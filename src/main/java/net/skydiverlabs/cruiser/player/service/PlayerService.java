@@ -1,6 +1,6 @@
 package net.skydiverlabs.cruiser.player.service;
 
-import net.skydiverlabs.cruiser.player.domain.Player;
+import net.skydiverlabs.beater.player.domain.Player;
 import net.skydiverlabs.cruiser.player.domain.platform.PlatformLink;
 import org.jetbrains.annotations.NotNull;
 

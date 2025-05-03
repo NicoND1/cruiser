@@ -7,7 +7,7 @@ import jakarta.inject.Singleton;
 import net.skydiverlabs.cruiser.mirror.domain.Mirror;
 import net.skydiverlabs.cruiser.mirror.entity.MirrorEntity;
 import net.skydiverlabs.cruiser.mirror.entity.MirrorRepository;
-import net.skydiverlabs.cruiser.player.domain.Player;
+import net.skydiverlabs.beater.player.domain.Player;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Collection;

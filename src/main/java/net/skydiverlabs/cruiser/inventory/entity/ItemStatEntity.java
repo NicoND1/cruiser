@@ -3,7 +3,7 @@ package net.skydiverlabs.cruiser.inventory.entity;
 import jakarta.persistence.*;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import net.skydiverlabs.cruiser.inventory.domain.ItemStat;
+import net.skydiverlabs.beater.inventory.domain.ItemStat;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.UUID;

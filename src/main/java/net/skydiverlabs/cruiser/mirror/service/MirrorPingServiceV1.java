@@ -8,7 +8,7 @@ import jakarta.persistence.EntityNotFoundException;
 import lombok.extern.log4j.Log4j2;
 import net.skydiverlabs.cruiser.mirror.entity.MirrorEntity;
 import net.skydiverlabs.cruiser.mirror.entity.MirrorRepository;
-import net.skydiverlabs.cruiser.player.domain.Player;
+import net.skydiverlabs.beater.player.domain.Player;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Date;

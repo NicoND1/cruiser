@@ -1,7 +1,7 @@
 package net.skydiverlabs.cruiser.player.service.session;
 
 import jakarta.inject.Singleton;
-import net.skydiverlabs.cruiser.player.domain.Player;
+import net.skydiverlabs.beater.player.domain.Player;
 import net.skydiverlabs.cruiser.player.entity.session.SessionEntity;
 import net.skydiverlabs.cruiser.player.entity.session.SessionRepository;
 import org.jetbrains.annotations.NotNull;

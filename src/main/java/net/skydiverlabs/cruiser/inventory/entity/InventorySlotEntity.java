@@ -11,7 +11,7 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import net.skydiverlabs.cruiser.inventory.domain.InventorySlot;
+import net.skydiverlabs.beater.inventory.domain.InventorySlot;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 

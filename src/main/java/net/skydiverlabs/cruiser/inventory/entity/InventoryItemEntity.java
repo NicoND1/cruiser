@@ -9,8 +9,8 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import net.skydiverlabs.cruiser.inventory.domain.InventoryItem;
-import net.skydiverlabs.cruiser.inventory.domain.Item;
+import net.skydiverlabs.beater.inventory.domain.InventoryItem;
+import net.skydiverlabs.beater.inventory.domain.Item;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.UUID;

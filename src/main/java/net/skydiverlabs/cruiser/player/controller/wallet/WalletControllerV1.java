@@ -2,9 +2,10 @@ package net.skydiverlabs.cruiser.player.controller.wallet;
 
 import io.micronaut.http.HttpResponse;
 import io.micronaut.http.annotation.Controller;
+import io.micronaut.security.annotation.Secured;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityNotFoundException;
-import net.skydiverlabs.cruiser.controller.AbstractController;
+import net.skydiverlabs.beater.controller.AbstractController;
 import net.skydiverlabs.cruiser.player.domain.wallet.Transaction;
 import net.skydiverlabs.cruiser.player.domain.wallet.TransactionDto;
 import net.skydiverlabs.cruiser.player.domain.wallet.TransactionRequest;
@@ -17,6 +18,7 @@ import org.jetbrains.annotations.NotNull;
 import java.util.UUID;
 
 @Controller("/wallet")
+@Secured("ROLE_API")
 public class WalletControllerV1 extends AbstractController implements WalletController {
     private final WalletFindService walletFindService;
     private final WalletService walletService;

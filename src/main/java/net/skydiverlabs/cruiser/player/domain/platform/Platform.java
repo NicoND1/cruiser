@@ -1,6 +1,6 @@
 package net.skydiverlabs.cruiser.player.domain.platform;
 
-import net.skydiverlabs.cruiser.domain.Identifiable;
+import net.skydiverlabs.beater.domain.Identifiable;
 import org.jetbrains.annotations.NotNull;
 
 /**
