@@ -28,13 +28,12 @@ public class ItemServiceImpl implements ItemService {
 
     @Override
     @Transactional
-    public @NotNull Item addItem(@NotNull String unityName, @NotNull String description, int price, int weight, Collection<ItemStat> itemStats) {
+    public @NotNull Item addItem(@NotNull String unityName, @NotNull String name, @NotNull String description, @NotNull Collection<ItemStat> itemStats) {
         ItemEntity item = this.itemFindService.findByUnityName(unityName).orElseGet(ItemEntity::new);
 
         item.setUnityName(unityName);
+        item.setName(name);
         item.setDescription(description);
-        item.setPrice(price);
-        item.setWeight(weight);
         applyStats(item, itemStats);
 
         this.itemRepository.save(item);
@@ -61,8 +60,17 @@ public class ItemServiceImpl implements ItemService {
     @Override
     @Transactional
     public @NotNull Item removeItem(@NotNull String unityName) {
-        ItemEntity item = itemFindService.findByUnityName(unityName).orElseThrow(EntityNotFoundException::new);
+        ItemEntity item = this.itemFindService.findByUnityName(unityName).orElseThrow(EntityNotFoundException::new);
         this.itemRepository.delete(item);
+        return item;
+    }
+
+    @Override
+    @Transactional
+    public @NotNull Item setImageData(@NotNull String unityName, byte[] imageData) {
+        ItemEntity item = this.itemFindService.findByUnityName(unityName).orElseThrow(EntityNotFoundException::new);
+        item.setImageData(imageData);
+        this.itemRepository.save(item);
         return item;
     }
 }

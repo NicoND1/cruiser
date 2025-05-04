@@ -50,13 +50,6 @@ public class InventoryControllerV1Impl extends AbstractController implements Inv
     }
 
     @Override
-    public HttpResponse<List<ItemDto>> getAllItems() {
-        return HttpResponse.ok(this.inventoryFindService.getAllItems().stream()
-            .map(ItemDto::of)
-            .toList());
-    }
-
-    @Override
     public HttpResponse<InventoryItemDto> addItem(@NotNull UUID id, @NotNull String name, @NotNull Integer amount) {
         InventoryItem inventoryItem = this.inventoryService.addItem(id, name, amount);
         return response(inventoryItem, InventoryItemDto::of, HttpResponse::ok);

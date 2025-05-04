@@ -1,9 +1,23 @@
 micronaut:
+  http:
+    client:
+      max-content-length: 104857600
   application:
     name: cruiser
   serde:
     serialization:
       inclusion: always
+  security:
+    reject-not-found: false
+  server:
+    multipart:
+      max-file-size: 104857600
+      max-request-size: 104857600
+      enabled: true
+    max-request-size: 104857600
+    max-request-buffer-size: 104857600
+    netty:
+      form-max-buffered-bytes: 104857600
 #  security:
 #    authentication: idtoken
 #    reject-not-found: false
@@ -26,6 +40,7 @@ jpa:
 logger:
   levels:
     io.micronaut.security: DEBUG
+    io.micronaut.http.server.netty.multipart: DEBUG
     net.skydiverlabs: DEBUG
 datasources:
   default:
