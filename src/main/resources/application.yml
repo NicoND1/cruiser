@@ -10,6 +10,22 @@ micronaut:
   security:
     reject-not-found: false
   server:
+    cors:
+      localhost-pass-through: true
+      configurations:
+        web:
+          allowed-origins:
+            - "http://157.90.177.110:8079"
+            - "http://157.90.177.110:8080"
+            - "http://157.90.177.110:80"
+            - "http://192.67.197.170:8080"
+          allowed-methods:
+            - "GET"
+            - "POST"
+            - "DELETE"
+            - "OPTIONS"
+            - "SET_COOKIE"
+      enabled: true
     multipart:
       max-file-size: 104857600
       max-request-size: 104857600
