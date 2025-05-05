@@ -1,4 +1,8 @@
 micronaut:
+  caches:
+    default-cache:
+      redis:
+        enabled: true
   http:
     client:
       max-content-length: 104857600
@@ -68,3 +72,7 @@ datasources:
     schema-generate: CREATE
 app:
   version: '%APP_VERSION_TOKEN%'
+redis:
+  uri: redis://157.90.177.110
+  io-thread-pool-size: 5
+  computation-thread-pool-size: 4
