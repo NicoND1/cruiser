@@ -19,10 +19,8 @@ micronaut:
       configurations:
         web:
           allowed-origins:
-            - "http://157.90.177.110:8079"
-            - "http://157.90.177.110:8080"
-            - "http://157.90.177.110:80"
-            - "http://192.67.197.170:8080"
+            - "http://skydiverlabs.com"
+            - "https://skydiverlabs.com"
           allowed-methods:
             - "GET"
             - "POST"
@@ -38,6 +36,7 @@ micronaut:
     max-request-buffer-size: 104857600
     netty:
       form-max-buffered-bytes: 104857600
+    port: 8081
 #  security:
 #    authentication: idtoken
 #    reject-not-found: false
@@ -64,15 +63,15 @@ logger:
     net.skydiverlabs: DEBUG
 datasources:
   default:
-    url: jdbc:postgresql://157.90.177.110:5432/crownfall
+    url: jdbc:postgresql://skydiverlabs.com:5432/crownfall
     driverClassName: org.postgresql.Driver
-    username: skydiver
-    password: kMchKs2DStrQ9aYbSSxmQHMVdqBg9MCZ
+    username: cruiser
+    password: WwmqCFIzJg1ZakvH2qfguDqRfBQcpkQJTt9WJ6flRstG8AGNT8CU16G2IZ8SWPT1
     dialect: POSTGRES
     schema-generate: CREATE
 app:
   version: '%APP_VERSION_TOKEN%'
-redis:
-  uri: redis://157.90.177.110
-  io-thread-pool-size: 5
-  computation-thread-pool-size: 4
+#redis:
+#  uri: redis://157.90.177.110
+#  io-thread-pool-size: 5
+#  computation-thread-pool-size: 4
