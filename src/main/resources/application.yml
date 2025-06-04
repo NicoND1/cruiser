@@ -19,8 +19,7 @@ micronaut:
       configurations:
         web:
           allowed-origins:
-            - "http://skydiverlabs.com"
-            - "https://skydiverlabs.com"
+            - "https://webapi.skydiverlabs.com"
           allowed-methods:
             - "GET"
             - "POST"

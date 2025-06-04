@@ -11,24 +11,34 @@ group = "net.skydiverlabs"
 repositories {
     mavenLocal()
     mavenCentral()
+    maven {
+        name = "nexus"
+        url = uri("https://nexus.skydiverlabs.com/repository/maven-releases/")
+        credentials {
+            username = findProperty("nexusUsername") ?: System.getenv("NEXUS_USERNAME")
+            password = findProperty("nexusPassword") ?: System.getenv("NEXUS_PASSWORD")
+        }
+    }
 }
 
 dependencies {
+    implementation platform("io.micronaut.platform:micronaut-platform:4.5.0")
+
     annotationProcessor("org.projectlombok:lombok")
     compileOnly("org.projectlombok:lombok")
 
-    implementation("net.skydiverlabs:beater:0.1")
+    implementation("net.skydiverlabs:beater:0.1.1")
 
     annotationProcessor("io.micronaut.data:micronaut-data-processor")
     annotationProcessor("io.micronaut:micronaut-http-validation")
     annotationProcessor("io.micronaut.openapi:micronaut-openapi")
     annotationProcessor("io.micronaut.security:micronaut-security-annotations")
     annotationProcessor("io.micronaut.serde:micronaut-serde-processor")
+
     implementation("com.ongres.scram:client:2.1")
     implementation("io.micrometer:context-propagation")
     implementation("io.micronaut:micronaut-aop")
     implementation("io.micronaut:micronaut-jackson-databind")
-    //implementation("io.micronaut.redis:micronaut-redis-lettuce")
     implementation("io.micronaut.reactor:micronaut-reactor")
     implementation("io.micronaut.security:micronaut-security")
     implementation("io.micronaut.serde:micronaut-serde-jackson")
@@ -39,20 +49,23 @@ dependencies {
     implementation("io.vertx:vertx-pg-client")
     implementation("jakarta.annotation:jakarta.annotation-api")
     implementation("org.apache.logging.log4j:log4j-api")
-    implementation("com.google.guava:guava:31.1-jre")
+    implementation("com.google.guava:guava:32.0.1-android")
+
     implementation platform("org.apache.logging.log4j:log4j-bom:2.24.2")
+
     compileOnly("io.micronaut:micronaut-http-client")
     compileOnly("io.micronaut.openapi:micronaut-openapi-annotations")
     compileOnly("org.jetbrains:annotations:24.0.1")
+
     runtimeOnly("org.apache.logging.log4j:log4j-core")
     runtimeOnly("org.apache.logging.log4j:log4j-slf4j2-impl")
     runtimeOnly("org.yaml:snakeyaml")
-    testImplementation("io.micronaut:micronaut-http-client")
-    //testResourcesService("org.postgresql:postgresql")
-    aotPlugins platform("io.micronaut.platform:micronaut-platform:4.8.0")
-    aotPlugins("io.micronaut.security:micronaut-security-aot")
 
+    testImplementation("io.micronaut:micronaut-http-client")
     testRuntimeOnly("com.h2database:h2")
+
+    aotPlugins platform("io.micronaut.platform:micronaut-platform:4.5.0")
+    aotPlugins("io.micronaut.security:micronaut-security-aot")
 }
 
 application {
@@ -82,13 +95,12 @@ micronaut {
         incremental(true)
         annotations("net.skydiverlabs.cruiser.*", "net.skydiverlabs.beater.*")
     }
+
     testResources {
         enabled = false
-        //additionalModules.add("hibernate-reactive-postgresql")
     }
+
     aot {
-        // Please review carefully the optimizations enabled below
-        // Check https://micronaut-projects.github.io/micronaut-aot/latest/guide/ for more details
         optimizeServiceLoading = false
         convertYamlToJava = false
         precomputeOperations = true
@@ -96,13 +108,6 @@ micronaut {
         optimizeClassLoading = true
         deduceEnvironment = true
         optimizeNetty = true
-        //replaceLogbackXml = true -> breaks build
         configurationProperties.put("micronaut.security.jwks.enabled", "false")
     }
 }
-
-/*tasks.named("dockerfileNative") {
-    jdkVersion = "21"
-}*/
-
-
