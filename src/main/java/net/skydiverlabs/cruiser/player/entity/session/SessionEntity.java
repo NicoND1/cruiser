@@ -11,7 +11,7 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import net.skydiverlabs.cruiser.mirror.domain.MirrorConnectionDto;
+import net.skydiverlabs.beater.mirror.domain.MirrorConnectionDto;
 import net.skydiverlabs.cruiser.player.domain.session.Session;
 import net.skydiverlabs.cruiser.player.entity.PlayerEntity;
 import org.jetbrains.annotations.NotNull;

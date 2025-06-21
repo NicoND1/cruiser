@@ -45,6 +45,8 @@ security:
   api-token:
     enabled: true
     value: 'MY_TOKEN'
+  player-name:
+    enabled: true
 jpa:
   default:
     packages-to-scan:

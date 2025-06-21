@@ -4,7 +4,7 @@ import io.micronaut.http.HttpStatus;
 import io.micronaut.http.exceptions.HttpStatusException;
 import jakarta.inject.Inject;
 import jakarta.inject.Singleton;
-import net.skydiverlabs.cruiser.mirror.domain.Mirror;
+import net.skydiverlabs.beater.mirror.domain.Mirror;
 import net.skydiverlabs.cruiser.mirror.entity.MirrorEntity;
 import net.skydiverlabs.cruiser.mirror.entity.MirrorRepository;
 import net.skydiverlabs.beater.player.domain.Player;

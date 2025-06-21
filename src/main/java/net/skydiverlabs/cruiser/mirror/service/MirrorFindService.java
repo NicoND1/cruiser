@@ -1,7 +1,7 @@
 package net.skydiverlabs.cruiser.mirror.service;
 
 import net.skydiverlabs.cruiser.controller.FindService;
-import net.skydiverlabs.cruiser.mirror.domain.Mirror;
+import net.skydiverlabs.beater.mirror.domain.Mirror;
 import net.skydiverlabs.beater.player.domain.Player;
 import org.jetbrains.annotations.NotNull;
 

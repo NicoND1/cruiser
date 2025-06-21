@@ -12,13 +12,11 @@ import net.skydiverlabs.beater.inventory.domain.InventoryDto;
 import net.skydiverlabs.beater.inventory.domain.InventoryItem;
 import net.skydiverlabs.beater.inventory.domain.InventoryItemDto;
 import net.skydiverlabs.beater.inventory.domain.InventorySlotDto;
-import net.skydiverlabs.beater.inventory.domain.ItemDto;
 import net.skydiverlabs.cruiser.inventory.entity.InventoryEntity;
 import net.skydiverlabs.cruiser.inventory.service.InventoryFindService;
 import net.skydiverlabs.cruiser.inventory.service.InventoryService;
 import org.jetbrains.annotations.NotNull;
 
-import java.util.List;
 import java.util.UUID;
 
 /**

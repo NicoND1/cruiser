@@ -10,8 +10,8 @@ import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
-import net.skydiverlabs.cruiser.mirror.domain.MirrorConnectionDto;
-import net.skydiverlabs.cruiser.mirror.domain.MirrorDto;
+import net.skydiverlabs.beater.mirror.domain.MirrorConnectionDto;
+import net.skydiverlabs.beater.mirror.domain.MirrorDto;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.UUID;
