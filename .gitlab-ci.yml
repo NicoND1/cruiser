@@ -27,7 +27,8 @@ stop_coolify:
   script:
     - echo "Stopping Coolify container..."
     - 'curl -X POST https://coolify.skydiverlabs.com/api/v1/services/$COOLIFY_SERVICE_ID/stop -H "Authorization: Bearer $COOLIFY_API_TOKEN"'
-  when: manual
+  needs:
+    - deploy_sftp
   allow_failure: true
 
 deploy_sftp:
@@ -47,8 +48,6 @@ deploy_sftp:
       put $JAR_OUTPUT_DIR/cruiser-*-all-optimized.jar /mounts/cruiser/cruiser.jar
       bye
       EOF
-  only:
-    - master
 
 start_coolify:
   stage: deploy
@@ -56,5 +55,6 @@ start_coolify:
   script:
     - echo "Starting Coolify container..."
     - 'curl -X POST https://coolify.yourdomain.com/api/v1/services/$COOLIFY_SERVICE_ID/start -H "Authorization: Bearer $COOLIFY_API_TOKEN"'
-  when: manual
+  needs:
+    - deploy_sftp
   allow_failure: true
