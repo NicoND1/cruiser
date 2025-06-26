@@ -6,6 +6,8 @@ import io.micronaut.http.HttpRequest;
 import io.micronaut.http.bind.binders.AnnotatedRequestArgumentBinder;
 import jakarta.inject.Singleton;
 import lombok.extern.log4j.Log4j2;
+import net.skydiverlabs.beater.mirror.domain.MirrorConnection;
+import net.skydiverlabs.beater.mirror.domain.MirrorConnectionDto;
 
 import java.util.Optional;
 

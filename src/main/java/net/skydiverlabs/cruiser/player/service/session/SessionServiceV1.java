@@ -8,10 +8,10 @@ import jakarta.inject.Inject;
 import jakarta.inject.Singleton;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.extern.log4j.Log4j2;
-import net.skydiverlabs.cruiser.mirror.domain.Mirror;
-import net.skydiverlabs.cruiser.mirror.domain.MirrorConnectionDto;
-import net.skydiverlabs.cruiser.mirror.service.MirrorFindService;
+import net.skydiverlabs.beater.mirror.domain.MirrorConnection;
+import net.skydiverlabs.beater.mirror.domain.MirrorConnectionDto;
 import net.skydiverlabs.beater.player.domain.Player;
+import net.skydiverlabs.cruiser.mirror.service.MirrorFindService;
 import net.skydiverlabs.cruiser.player.domain.session.Session;
 import net.skydiverlabs.cruiser.player.domain.session.Session.State;
 import net.skydiverlabs.cruiser.player.entity.PlayerEntity;
@@ -75,7 +75,7 @@ public class SessionServiceV1 implements SessionService {
     }
 
     @Override
-    public @NotNull Session createSession(@NotNull Player player) {
+    public @NotNull Session createSession(@NotNull Player player, @NotNull MirrorConnection mirrorConnection) {
         if (this.sessionFindService.findActiveSession(player).isPresent()) {
             throw new HttpStatusException(HttpStatus.CONFLICT, "Player already has a session");
         }
@@ -87,12 +87,7 @@ public class SessionServiceV1 implements SessionService {
         sessionEntity.setToken(generateToken(player.getName()));
         sessionEntity.setLastPing(new Date());
         sessionEntity.setActive(true);
-
-        log.debug("Finding joinable mirror for player: {}", player);
-        Mirror joinableMirror = this.mirrorFindService.findJoinableMirror(player)
-            .orElseThrow(() -> new HttpStatusException(HttpStatus.EXPECTATION_FAILED, "No joinable mirror found"));
-        sessionEntity.setMirrorConnection(MirrorConnectionDto.of(joinableMirror));
-        log.debug("Found joinable mirror: {}", sessionEntity.getMirrorConnection());
+        sessionEntity.setMirrorConnection(MirrorConnectionDto.of(mirrorConnection));
 
         PlayerEntity playerEntity = this.playerFindService.find(player.getId()).orElseThrow(EntityNotFoundException::new);
         sessionEntity.setPlayer(playerEntity);

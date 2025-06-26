@@ -9,7 +9,7 @@ import jakarta.persistence.Table;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import net.skydiverlabs.beater.player.domain.Player;
-import net.skydiverlabs.cruiser.mirror.domain.Mirror;
+import net.skydiverlabs.beater.mirror.domain.Mirror;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Collection;
