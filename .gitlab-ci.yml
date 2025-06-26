@@ -11,7 +11,7 @@ build:
   image: gradle:8.0-jdk17
   before_script:
     - export PROJECT_VERSION=$(./gradlew -q printVersion)
-    - echo "Project version: $PROJECT_VERSION"
+    - 'echo "Project version: $PROJECT_VERSION"'
   script:
     - export nexusUsername="$NEXUS_USERNAME"
     - export nexusPassword="$NEXUS_PASSWORD"
@@ -26,7 +26,7 @@ stop_coolify:
   image: curlimages/curl:latest
   script:
     - echo "Stopping Coolify container..."
-    - curl -X POST https://coolify.skydiverlabs.com/api/v1/services/$COOLIFY_SERVICE_ID/stop -H "Authorization: Bearer $COOLIFY_API_TOKEN"
+    - 'curl -X POST https://coolify.skydiverlabs.com/api/v1/services/$COOLIFY_SERVICE_ID/stop -H "Authorization: Bearer $COOLIFY_API_TOKEN"'
   when: manual
   allow_failure: true
 
@@ -55,6 +55,6 @@ start_coolify:
   image: curlimages/curl:latest
   script:
     - echo "Starting Coolify container..."
-    - curl -X POST https://coolify.yourdomain.com/api/v1/services/$COOLIFY_SERVICE_ID/start -H "Authorization: Bearer $COOLIFY_API_TOKEN"
+    - 'curl -X POST https://coolify.yourdomain.com/api/v1/services/$COOLIFY_SERVICE_ID/start -H "Authorization: Bearer $COOLIFY_API_TOKEN"'
   when: manual
   allow_failure: true
