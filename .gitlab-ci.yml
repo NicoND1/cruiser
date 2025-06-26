@@ -6,13 +6,12 @@ variables:
   GRADLE_USER_HOME: "$CI_PROJECT_DIR/.gradle"
   JAR_OUTPUT_DIR: "build/libs"
 
-before_script:
-  - export PROJECT_VERSION=$(./gradlew -q printVersion)
-  - echo "Project version: $PROJECT_VERSION"
-
 build:
   stage: build
   image: gradle:8.0-jdk17
+  before_script:
+    - export PROJECT_VERSION=$(./gradlew -q printVersion)
+    - echo "Project version: $PROJECT_VERSION"
   script:
     - export nexusUsername="$NEXUS_USERNAME"
     - export nexusPassword="$NEXUS_PASSWORD"
