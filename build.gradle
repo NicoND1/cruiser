@@ -27,7 +27,7 @@ dependencies {
     annotationProcessor("org.projectlombok:lombok")
     compileOnly("org.projectlombok:lombok")
 
-    implementation("net.skydiverlabs:beater:0.1.5")
+    implementation("net.skydiverlabs:beater:0.1.6")
 
     annotationProcessor("io.micronaut.data:micronaut-data-processor")
     annotationProcessor("io.micronaut:micronaut-http-validation")
