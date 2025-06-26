@@ -53,7 +53,7 @@ start_coolify:
   image: curlimages/curl:latest
   script:
     - echo "Starting Coolify container..."
-    - 'curl -X POST https://coolify.yourdomain.com/api/v1/services/$COOLIFY_SERVICE_ID/start -H "Authorization: Bearer $COOLIFY_API_TOKEN"'
+    - 'curl -X POST https://coolify.skydiverlabs.com/api/v1/services/$COOLIFY_SERVICE_ID/start -H "Authorization: Bearer $COOLIFY_API_TOKEN"'
   needs:
     - deploy_sftp
     - stop_coolify
