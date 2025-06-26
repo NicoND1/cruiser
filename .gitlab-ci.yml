@@ -10,7 +10,7 @@ build:
   stage: build
   image: gradle:8.12-jdk21
   before_script:
-    - export PROJECT_VERSION=$(./gradlew -q printVersion)
+    - export PROJECT_VERSION=$(gradle -q printVersion)
     - 'echo "Project version: $PROJECT_VERSION"'
   script:
     - export nexusUsername="$NEXUS_USERNAME"
