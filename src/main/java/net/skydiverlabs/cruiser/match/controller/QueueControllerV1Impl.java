@@ -8,6 +8,7 @@ import io.micronaut.security.annotation.Secured;
 import io.micronaut.security.authentication.Authentication;
 import io.micronaut.security.authentication.AuthorizationException;
 import jakarta.inject.Inject;
+import lombok.extern.log4j.Log4j2;
 import net.skydiverlabs.beater.match.controller.QueueControllerV1;
 import net.skydiverlabs.beater.match.domain.queue.QueueEntry;
 import net.skydiverlabs.cruiser.match.service.queue.QueueService;
@@ -20,6 +21,7 @@ import java.util.UUID;
  * @author Nico_ND1
  */
 @Controller("/match/queue")
+@Log4j2
 public class QueueControllerV1Impl implements QueueControllerV1 {
     private final QueueService queueService;
     private final ObjectMapper objectMapper;
@@ -48,9 +50,10 @@ public class QueueControllerV1Impl implements QueueControllerV1 {
                 if (sseQueueEvent.getData() != null) {
                     try {
                         String value = this.objectMapper.writeValueAsString(sseQueueEvent.getData());
+                        log.info("Serialized SSE queue event data: {}", value);
                         return Event.of(value).id(sseQueueEvent.getId()).name(sseQueueEvent.getType().name());
                     } catch (JsonProcessingException e) {
-                        throw new RuntimeException(e);
+                        log.error("Failed to serialize SSE queue event data", e);
                     }
                 }
                 return Event.of("/").id(sseQueueEvent.getId()).name(sseQueueEvent.getType().name());
