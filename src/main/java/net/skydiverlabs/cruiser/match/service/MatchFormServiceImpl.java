@@ -35,12 +35,12 @@ public class MatchFormServiceImpl implements MatchFormService {
         for (MatchParticipant participant : match.getParticipants()) {
             log.info("Match participant: {} ({})", participant.getPlayer().getId(), participant.getPlayer().getName());
 
-            this.queueService.remove(participant.getPlayer().getId());
-
             Session session = this.sessionService.createSession(participant.getPlayer(), mirror); // TODO: error handling for existing sessions
             MatchFoundEventData matchFoundData = new MatchFoundEventData(match, session.getToken());
 
             this.publisherService.publish(participant.getPlayer().getId(), new SSEQueueEvent<>(SSEQueueEvent.Type.MATCH_FOUND, matchFoundData));
+
+            this.queueService.remove(participant.getPlayer().getId());
         }
     }
 }
