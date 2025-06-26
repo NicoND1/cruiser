@@ -50,19 +50,22 @@ public class EventServiceRedis implements EventService {
 
     @Override
     public <T> void addEvent(@NotNull UUID playerId, @NotNull SSEQueueEvent<T> event, boolean sendPubSub) {
-        String value = this.eventMapper.serialize(event);
-
         RedisCommands<String, String> redisSync = this.redis.sync();
-        redisSync.zadd(redisKey(playerId), value);
 
+        String value = this.eventMapper.serialize(event);
+        redisSync.multi();
+        redisSync.zincrby(redisKey(playerId), 1.0D, value);
+        redisSync.expire(redisKey(playerId), 60);
         if (sendPubSub) {
             redisSync.publish(redisKey(playerId), value);
         }
+        redisSync.exec();
     }
 
     @Override
     public List<SSEQueueEvent<Object>> find(@NotNull UUID playerId, @NotNull String lastId) {
-        List<String> rawEvents = this.redis.sync().zrangebyscore(redisKey(playerId), Range.create(1, 2));
+        // TODO: use lastId for range lower bound
+        List<String> rawEvents = this.redis.sync().zrangebyscore(redisKey(playerId), Range.create(1, Integer.MAX_VALUE));
         return rawEvents.stream()
             .map(this.eventMapper::parse)
             .toList();
@@ -93,7 +96,7 @@ public class EventServiceRedis implements EventService {
     private class SSEEventPublishEventAdapter extends RedisPubSubAdapter<String, String> {
         @Override
         public void message(String pattern, String channel, String message) {
-            Matcher matcher = EventServiceRedis.this.channelPattern.matcher(pattern);
+            Matcher matcher = EventServiceRedis.this.channelPattern.matcher(channel);
             if (!matcher.matches()) {
                 return;
             }

@@ -6,9 +6,7 @@ import io.micronaut.security.annotation.Secured;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityNotFoundException;
 import net.skydiverlabs.beater.controller.AbstractController;
-import net.skydiverlabs.cruiser.player.domain.session.Session;
 import net.skydiverlabs.cruiser.player.domain.session.SessionDto;
-import net.skydiverlabs.cruiser.player.entity.PlayerEntity;
 import net.skydiverlabs.cruiser.player.entity.session.SessionEntity;
 import net.skydiverlabs.cruiser.player.service.PlayerFindService;
 import net.skydiverlabs.cruiser.player.service.session.SessionFindService;
@@ -48,9 +46,7 @@ public class SessionControllerV1Impl extends AbstractController implements Sessi
 
     @Override
     public HttpResponse<SessionDto> create(@NotNull UUID playerId) {
-        PlayerEntity player = this.playerFindService.find(playerId).orElseThrow(EntityNotFoundException::new);
-        Session session = this.service.createSession(player);
-        return response(session, SessionDto::of, HttpResponse::created);
+        throw new UnsupportedOperationException(); // TODO: not possible anymore because matchmaking handles this
     }
 
     @Override

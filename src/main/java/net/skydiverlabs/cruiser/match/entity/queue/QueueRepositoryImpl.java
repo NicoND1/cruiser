@@ -52,7 +52,7 @@ public class QueueRepositoryImpl implements QueueRepository {
         RedisCommands<String, String> redis = this.redis.sync();
 
         redis.multi();
-        redis.hdel("queue:player:" + playerId);
+        redis.del("queue:player:" + playerId);
         redis.srem("queue:players", playerId.toString());
         redis.exec();
     }

@@ -65,12 +65,19 @@ logger:
     net.skydiverlabs: DEBUG
 datasources:
   default:
-    url: jdbc:postgresql://wsc4ksoc8skgkwcsk84kkw4k:5432/postgres
+    url: jdbc:postgresql://wsc4ksoc8skgkwcsk84kkw4k:5432/crownfall
     driverClassName: org.postgresql.Driver
     username: cruiser
     password: WwmqCFIzJg1ZakvH2qfguDqRfBQcpkQJTt9WJ6flRstG8AGNT8CU16G2IZ8SWPT1
     dialect: POSTGRES
     schema-generate: CREATE
+redis:
+  uri: redis://default:HRnSvyCwjcFinmbJCrcldLEpOxFn8ksdvMGIvBRL4EQ6RplbZzTIMU6veh3FaKHC@www80oskkwcoo8g4sskwoscw:6379/0
+  pool:
+    enabled: true
+    min-idle: 2
+    max-idle: 3
+    max-total: 5
 app:
   version: '%APP_VERSION_TOKEN%'
 #redis:

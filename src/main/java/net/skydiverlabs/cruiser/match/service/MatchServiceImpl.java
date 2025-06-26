@@ -11,10 +11,13 @@ import net.skydiverlabs.beater.match.domain.MatchConclusionDto;
 import net.skydiverlabs.beater.match.domain.MatchCreateRequest;
 import net.skydiverlabs.beater.match.domain.MatchDto;
 import net.skydiverlabs.beater.match.domain.MatchParticipant;
+import net.skydiverlabs.beater.mirror.domain.Mirror;
+import net.skydiverlabs.beater.mirror.domain.MirrorConnectionDto;
 import net.skydiverlabs.cruiser.match.entity.MatchConclusionEntity;
 import net.skydiverlabs.cruiser.match.entity.MatchEntity;
 import net.skydiverlabs.cruiser.match.entity.MatchParticipantEntity;
 import net.skydiverlabs.cruiser.match.entity.MatchRepository;
+import net.skydiverlabs.cruiser.mirror.service.MirrorFindService;
 import net.skydiverlabs.cruiser.player.entity.PlayerEntity;
 import net.skydiverlabs.cruiser.player.service.PlayerFindService;
 import org.jetbrains.annotations.NotNull;
@@ -32,11 +35,15 @@ import java.util.UUID;
 public class MatchServiceImpl implements MatchService {
     private final MatchRepository repository;
     private final PlayerFindService playerFindService;
+    private final MirrorFindService mirrorFindService;
+    private final MatchFormService matchFormService;
 
     @Inject
-    public MatchServiceImpl(MatchRepository repository, PlayerFindService playerFindService) {
+    public MatchServiceImpl(MatchRepository repository, PlayerFindService playerFindService, MirrorFindService mirrorFindService, MatchFormService matchFormService) {
         this.repository = repository;
         this.playerFindService = playerFindService;
+        this.mirrorFindService = mirrorFindService;
+        this.matchFormService = matchFormService;
     }
 
     @Override
@@ -47,7 +54,12 @@ public class MatchServiceImpl implements MatchService {
     @Override
     @Transactional
     public @NotNull MatchDto create(@NotNull MatchCreateRequest createRequest) {
+        Mirror mirror = this.mirrorFindService.findEmptyMirror().orElseThrow(() -> new HttpStatusException(HttpStatus.SERVICE_UNAVAILABLE, "No empty mirror available"));
+
         MatchEntity match = new MatchEntity();
+        //match.setMirrorConnection(MirrorConnectionDto.of(mirror)); // TODO: see MatchEntity
+        match.setMirrorHost(mirror.getHost());
+        match.setMirrorPort(mirror.getPort());
 
         List<MatchParticipantEntity> participantEntities = new ArrayList<>();
         for (UUID playerId : createRequest.getTeamMapping().keySet()) {
@@ -63,8 +75,11 @@ public class MatchServiceImpl implements MatchService {
         }
         match.setParticipants(participantEntities);
 
-        this.repository.save(match);
-        return MatchDto.of(match);
+        match = this.repository.save(match);
+
+        MatchDto matchDto = MatchDto.of(match);
+        this.matchFormService.form(matchDto);
+        return matchDto;
     }
 
     @Override

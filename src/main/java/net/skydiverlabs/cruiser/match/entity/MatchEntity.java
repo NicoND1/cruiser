@@ -15,6 +15,8 @@ import lombok.Setter;
 import net.skydiverlabs.beater.match.domain.Match;
 import net.skydiverlabs.beater.match.domain.MatchConclusion;
 import net.skydiverlabs.beater.match.domain.MatchParticipant;
+import net.skydiverlabs.beater.mirror.domain.MirrorConnection;
+import net.skydiverlabs.beater.mirror.domain.MirrorConnectionDto;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 import org.jetbrains.annotations.NotNull;
@@ -52,6 +54,16 @@ public class MatchEntity implements Match {
     @OneToMany(fetch = FetchType.EAGER, cascade = CascadeType.ALL, orphanRemoval = true)
     private List<MatchParticipantEntity> participants;
 
+    /*@Column
+    @Embedded
+    private MirrorConnectionDto mirrorConnection;*/ // TODO: embed it, is somehow broke even though it works in SessionEntity
+
+    @Column(nullable = false)
+    private String mirrorHost;
+
+    @Column(nullable = false)
+    private int mirrorPort;
+
     @Override
     public @NotNull UUID getId() {
         return this.id;
@@ -86,5 +98,10 @@ public class MatchEntity implements Match {
     @Override
     public @Nullable MatchConclusion getConclusion() {
         return this.conclusion;
+    }
+
+    @Override
+    public @NotNull MirrorConnection getMirrorConnection() {
+        return new MirrorConnectionDto(this.mirrorHost, this.mirrorPort);
     }
 }

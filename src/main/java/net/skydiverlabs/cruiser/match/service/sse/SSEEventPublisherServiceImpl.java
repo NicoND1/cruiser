@@ -34,7 +34,9 @@ public class SSEEventPublisherServiceImpl implements SSEEventPublisherService {
     public <T> void publish(@NotNull UUID playerId, @NotNull SSEQueueEvent<T> event) {
         Sinks.Many<SSEQueueEvent<?>> sink = this.playerSinks.get(playerId);
         if (sink != null) {
-            sink.tryEmitNext(event);
+            log.info("Publishing event to player {}: {}", playerId, event);
+            Sinks.EmitResult emitResult = sink.tryEmitNext(event);
+            log.info("Emit result for player {}: {}", playerId, emitResult);
         }
 
         this.eventService.addEvent(playerId, event, sink == null);
@@ -70,7 +72,9 @@ public class SSEEventPublisherServiceImpl implements SSEEventPublisherService {
 
     private void handleMessaging(@NotNull UUID playerId, @NotNull SSEQueueEvent<?> sseQueueEvent) {
         Sinks.Many<SSEQueueEvent<?>> playerSink = this.playerSinks.get(playerId);
+        log.info("Handling messaging for player {}: {}", playerId, sseQueueEvent);
         if (playerSink != null) {
+            log.info("Emitting event to player {}: {}", playerId, sseQueueEvent);
             playerSink.tryEmitNext(sseQueueEvent);
         }
     }
