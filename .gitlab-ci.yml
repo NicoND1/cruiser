@@ -8,7 +8,7 @@ variables:
 
 build:
   stage: build
-  image: gradle:8.0-jdk17
+  image: gradle:8.12-jdk21
   before_script:
     - export PROJECT_VERSION=$(./gradlew -q printVersion)
     - 'echo "Project version: $PROJECT_VERSION"'
