@@ -27,13 +27,13 @@ stop_coolify:
   script:
     - echo "Stopping Coolify container..."
     - 'curl -X POST https://coolify.skydiverlabs.com/api/v1/services/$COOLIFY_SERVICE_ID/stop -H "Authorization: Bearer $COOLIFY_API_TOKEN"'
-  needs:
-    - deploy_sftp
   allow_failure: true
 
 deploy_sftp:
   stage: deploy
   image: alpine:latest
+  needs:
+    - stop_coolify
   dependencies:
     - build
   script:
@@ -57,4 +57,5 @@ start_coolify:
     - 'curl -X POST https://coolify.yourdomain.com/api/v1/services/$COOLIFY_SERVICE_ID/start -H "Authorization: Bearer $COOLIFY_API_TOKEN"'
   needs:
     - deploy_sftp
+    - stop_coolify
   allow_failure: true
