@@ -44,7 +44,7 @@ deploy_sftp:
     - echo "Uploading jar via SFTP with SSH key..."
     - |
       sftp -o StrictHostKeyChecking=yes $SFTP_USERNAME@$SFTP_HOST <<EOF
-      put $JAR_OUTPUT_DIR/cruiser-$PROJECT_VERSION.jar /mounts/cruiser/cruiser.jar
+      put $JAR_OUTPUT_DIR/cruiser-*-all-optimized.jar /mounts/cruiser/cruiser.jar
       bye
       EOF
   only:
