@@ -18,7 +18,7 @@ build:
     - gradle clean build
   artifacts:
     paths:
-      - $JAR_OUTPUT_DIR/cruiser-$PROJECT_VERSION-all-optimized.jar
+      - $JAR_OUTPUT_DIR/cruiser-*-all-optimized.jar
     expire_in: 1h
 
 stop_coolify:
