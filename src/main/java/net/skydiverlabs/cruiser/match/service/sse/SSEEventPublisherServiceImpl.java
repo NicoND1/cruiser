@@ -8,11 +8,14 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Sinks;
+import reactor.core.scheduler.Schedulers;
 
 import java.time.Duration;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 import java.util.concurrent.TimeoutException;
 
 /**
@@ -21,6 +24,8 @@ import java.util.concurrent.TimeoutException;
 @Singleton
 @Log4j2
 public class SSEEventPublisherServiceImpl implements SSEEventPublisherService {
+    private static final ExecutorService EXECUTOR_SERVICE = Executors.newSingleThreadExecutor();
+
     private final EventService eventService;
     private final Map<UUID, Sinks.Many<SSEQueueEvent<?>>> playerSinks = new ConcurrentHashMap<>();
 
@@ -51,7 +56,7 @@ public class SSEEventPublisherServiceImpl implements SSEEventPublisherService {
             log.warn("Player {} already has an active SSE event stream", playerId);
         }
 
-        Flux<SSEQueueEvent<?>> events = this.playerSinks.computeIfAbsent(playerId, id -> createSink()).asFlux();
+        Flux<SSEQueueEvent<?>> events = this.playerSinks.computeIfAbsent(playerId, id -> createSink()).asFlux().subscribeOn(Schedulers.fromExecutor(EXECUTOR_SERVICE));
 
         Flux<SSEQueueEvent<?>> missedEvents = Flux.empty();
         if (lastId != null) {
