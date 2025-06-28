@@ -56,7 +56,10 @@ public class SSEEventPublisherServiceImpl implements SSEEventPublisherService {
             log.warn("Player {} already has an active SSE event stream", playerId);
         }
 
-        Flux<SSEQueueEvent<?>> events = this.playerSinks.computeIfAbsent(playerId, id -> createSink()).asFlux().subscribeOn(Schedulers.fromExecutor(EXECUTOR_SERVICE));
+        Flux<SSEQueueEvent<?>> events = this.playerSinks.computeIfAbsent(playerId, id -> createSink()).asFlux().subscribeOn(Schedulers.fromExecutor(EXECUTOR_SERVICE)).doOnTerminate(() -> {
+            log.warn("Removing player {} from SSE event streams.. or not?", playerId);
+            this.playerSinks.remove(playerId);
+        });
 
         Flux<SSEQueueEvent<?>> missedEvents = Flux.empty();
         if (lastId != null) {
@@ -66,7 +69,13 @@ public class SSEEventPublisherServiceImpl implements SSEEventPublisherService {
         return Flux.merge(missedEvents, heartbeat, events)
             .timeout(Duration.ofSeconds(60))
             .onErrorStop()
-            .doOnTerminate(() -> {
+            .doOnCancel(() -> {
+                log.debug("Cancelling SSE event stream for player {}", playerId);
+                this.playerSinks.remove(playerId);
+            }).doFinally(signalType -> {
+                log.debug("Finalizing SSE event stream for player {} with signal type: {}", playerId, signalType);
+                this.playerSinks.remove(playerId);
+            }).doOnTerminate(() -> {
                 log.debug("Terminating SSE event stream for player {}", playerId);
                 this.playerSinks.remove(playerId);
             }).doOnError(throwable -> {
