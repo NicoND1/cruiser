@@ -47,7 +47,14 @@ public class SSEEventPublisherServiceImpl implements SSEEventPublisherService {
         Flux<SSEQueueEvent<?>> heartbeat = Flux.interval(Duration.ofSeconds(10))
             .map(i -> new SSEQueueEvent<>(SSEQueueEvent.Type.HEARTBEAT, null));
 
-        Flux<SSEQueueEvent<?>> events = this.playerSinks.computeIfAbsent(playerId, id -> createSink()).asFlux();
+        if (this.playerSinks.containsKey(playerId)) {
+            log.warn("Player {} already has an active SSE event stream", playerId);
+        }
+
+        Flux<SSEQueueEvent<?>> events = this.playerSinks.computeIfAbsent(playerId, id -> createSink()).asFlux().doOnTerminate(() -> {
+            log.warn("Removing SSE event stream for player {}", playerId);
+            this.playerSinks.remove(playerId);
+        });
 
         Flux<SSEQueueEvent<?>> missedEvents = Flux.empty();
         if (lastId != null) {
