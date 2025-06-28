@@ -74,12 +74,6 @@ application {
     applicationDefaultJvmArgs = ["-Dapp.version=${project.version}"]
 }
 
-tasks.register('printVersion') {
-    doLast {
-        println project.version
-    }
-}
-
 processResources {
     filesMatching('**/application.yml') {
         filter {
