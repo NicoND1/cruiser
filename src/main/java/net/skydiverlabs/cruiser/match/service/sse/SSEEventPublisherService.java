@@ -14,4 +14,6 @@ public interface SSEEventPublisherService {
     <T> void publish(@NotNull UUID playerId, @NotNull SSEQueueEvent<T> event);
 
     @NotNull Flux<SSEQueueEvent<?>> playerEvents(@NotNull UUID playerId, @Nullable String lastId);
+
+    void remove(@NotNull UUID playerId);
 }

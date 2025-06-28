@@ -51,10 +51,7 @@ public class SSEEventPublisherServiceImpl implements SSEEventPublisherService {
             log.warn("Player {} already has an active SSE event stream", playerId);
         }
 
-        Flux<SSEQueueEvent<?>> events = this.playerSinks.computeIfAbsent(playerId, id -> createSink()).asFlux().doOnTerminate(() -> {
-            log.warn("Removing SSE event stream for player {}", playerId);
-            this.playerSinks.remove(playerId);
-        });
+        Flux<SSEQueueEvent<?>> events = this.playerSinks.computeIfAbsent(playerId, id -> createSink()).asFlux();
 
         Flux<SSEQueueEvent<?>> missedEvents = Flux.empty();
         if (lastId != null) {
@@ -71,6 +68,11 @@ public class SSEEventPublisherServiceImpl implements SSEEventPublisherService {
             }).doOnError(TimeoutException.class, e -> {
                 log.debug("Timeout in SSE event stream for player {}: {}", playerId, e.getMessage());
             }).onErrorStop();
+    }
+
+    @Override
+    public void remove(@NotNull UUID playerId) {
+        this.playerSinks.remove(playerId);
     }
 
     private @NotNull Sinks.Many<SSEQueueEvent<?>> createSink() {

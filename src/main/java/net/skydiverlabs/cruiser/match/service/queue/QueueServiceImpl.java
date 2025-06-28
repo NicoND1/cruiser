@@ -38,6 +38,7 @@ public class QueueServiceImpl implements QueueService {
     @Override
     public void remove(@NotNull UUID playerId) {
         this.queueRepository.remove(playerId);
+        this.publisherService.remove(playerId);
     }
 
     @Override

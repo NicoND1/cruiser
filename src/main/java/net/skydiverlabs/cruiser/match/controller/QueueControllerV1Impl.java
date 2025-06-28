@@ -43,8 +43,10 @@ public class QueueControllerV1Impl implements QueueControllerV1 {
         this.queueService.add(playerId, QueueEntry.Role.valueOf(queueType));
         return this.queueService.playerEvents(playerId, lastID)
             .doOnTerminate(() -> {
+                log.info("Player {} has left the queue", playerId);
                 this.queueService.remove(playerId);
             }).doOnCancel(() -> {
+                log.info("Player {} has cancelled the queue", playerId);
                 this.queueService.remove(playerId);
             }).map(sseQueueEvent -> {
                 if (sseQueueEvent.getData() != null) {
