@@ -60,6 +60,7 @@ public class SSEEventPublisherServiceImpl implements SSEEventPublisherService {
 
         return Flux.merge(missedEvents, heartbeat, events)
             .timeout(Duration.ofSeconds(60))
+            .onErrorStop()
             .doOnTerminate(() -> {
                 log.debug("Terminating SSE event stream for player {}", playerId);
                 this.playerSinks.remove(playerId);
@@ -67,7 +68,7 @@ public class SSEEventPublisherServiceImpl implements SSEEventPublisherService {
                 log.debug("Error in SSE event stream for player {}: {}", playerId, throwable.getMessage(), throwable);
             }).doOnError(TimeoutException.class, e -> {
                 log.debug("Timeout in SSE event stream for player {}: {}", playerId, e.getMessage());
-            }).onErrorStop();
+            });
     }
 
     @Override
