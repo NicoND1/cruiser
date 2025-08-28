@@ -39,7 +39,9 @@ public class MatchControllerV1Impl implements MatchControllerV1 {
     @Override
     @Secured("ROLE_API")
     public HttpResponse<MatchDto> createMatch(@NotNull MatchCreateRequest createRequest) {
+        log.info("Creating match from request: {}", createRequest);
         MatchDto match = this.matchService.create(createRequest);
+        log.info("We have created a match: {}", match.getId());
         return HttpResponse.ok(match);
     }
 
