@@ -62,6 +62,7 @@ logger:
   levels:
     io.micronaut.security: DEBUG
     io.micronaut.http.server.netty.multipart: DEBUG
+    io.micronaut.http.server: DEBUG
     net.skydiverlabs: DEBUG
 datasources:
   default:
