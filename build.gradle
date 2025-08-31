@@ -66,6 +66,8 @@ dependencies {
     testImplementation("io.micronaut:micronaut-http-client")
     testRuntimeOnly("com.h2database:h2")
 
+    testImplementation("org.mockito:mockito-core:5.19.0")
+
     aotPlugins platform("io.micronaut.platform:micronaut-platform:4.5.0")
     aotPlugins("io.micronaut.security:micronaut-security-aot")
 }

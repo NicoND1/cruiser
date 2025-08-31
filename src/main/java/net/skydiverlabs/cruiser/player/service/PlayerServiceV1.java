@@ -1,10 +1,9 @@
 package net.skydiverlabs.cruiser.player.service;
 
-import io.micronaut.http.HttpStatus;
-import io.micronaut.http.exceptions.HttpStatusException;
 import jakarta.inject.Singleton;
 import lombok.extern.log4j.Log4j2;
 import net.skydiverlabs.beater.player.domain.Player;
+import net.skydiverlabs.cruiser.player.domain.exception.UserNameAlreadyExistsException;
 import net.skydiverlabs.cruiser.player.domain.platform.PlatformLink;
 import net.skydiverlabs.cruiser.player.entity.PlayerEntity;
 import net.skydiverlabs.cruiser.player.entity.PlayerRepository;
@@ -33,7 +32,7 @@ public class PlayerServiceV1 implements PlayerService {
     @Override
     public @NotNull Player create(@NotNull String name) {
         if (this.playerFindService.find(name).isPresent()) {
-            throw new HttpStatusException(HttpStatus.CONFLICT, "Player name already exists");
+            throw new UserNameAlreadyExistsException();
         }
 
         log.debug("Creating player with name: {}", name);

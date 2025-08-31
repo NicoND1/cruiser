@@ -21,6 +21,9 @@ micronaut:
   serde:
     serialization:
       inclusion: always
+  caches:
+    default-cache:
+
   security:
     authentication: bearer
     token:
