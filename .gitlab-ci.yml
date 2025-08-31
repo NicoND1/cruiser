@@ -55,3 +55,11 @@ start_coolify:
     - deploy_sftp
     - stop_coolify
   allow_failure: true
+
+deploy_nexus:
+  stage: deploy
+  image: gradle:8.12-jdk21
+  script:
+    - gradle clean publish
+  only:
+    - tags
