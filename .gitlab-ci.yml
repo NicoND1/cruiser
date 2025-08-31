@@ -14,8 +14,9 @@ variables:
         - gradle/wrapper/gradle-wrapper.properties
         - build.gradle
     paths:
-      - .gradle/wrapper
-      - .gradle/caches
+      - .gradle/caches/modules-2/
+      - .gradle/caches/jars-9/
+      - .gradle/caches/transforms-3/
     policy: pull-push
 
 build:
