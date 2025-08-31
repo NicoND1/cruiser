@@ -60,6 +60,8 @@ deploy_nexus:
   stage: deploy
   image: gradle:8.12-jdk21
   script:
+    - export nexusUsername="$NEXUS_USERNAME"
+    - export nexusPassword="$NEXUS_PASSWORD"
     - gradle clean publish
   only:
     - tags
