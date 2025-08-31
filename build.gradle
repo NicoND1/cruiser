@@ -5,7 +5,7 @@ plugins {
     id("io.micronaut.aot") version "4.5.0"
 }
 
-version = "0.0.4"
+version = "0.0.5"
 group = "net.skydiverlabs"
 
 repositories {
@@ -110,5 +110,29 @@ micronaut {
         deduceEnvironment = true
         optimizeNetty = true
         configurationProperties.put("micronaut.security.jwks.enabled", "false")
+    }
+}
+
+
+publishing {
+    publications {
+        create("mavenJava", MavenPublication) {
+            from components.java
+
+            groupId = project.group
+            artifactId = "cruiser"
+            version = project.version
+        }
+    }
+
+    repositories {
+        maven {
+            name = "nexus"
+            url = uri("https://nexus.skydiverlabs.com/repository/maven-releases/")
+            credentials {
+                username = System.getenv("NEXUS_USERNAME")
+                password = System.getenv("NEXUS_PASSWORD")
+            }
+        }
     }
 }
