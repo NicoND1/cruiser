@@ -39,7 +39,7 @@ build_fast:
   script:
     - export nexusUsername="$NEXUS_USERNAME"
     - export nexusPassword="$NEXUS_PASSWORD"
-    - gradle assemble -x optimizedJitJars --build-cache --parallel
+    - gradle assemble --build-cache --parallel
   artifacts:
     paths:
       - $JAR_OUTPUT_DIR/cruiser*.jar
