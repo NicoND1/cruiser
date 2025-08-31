@@ -1,12 +1,12 @@
 package net.skydiverlabs.cruiser.inventory.controller;
 
-import io.micronaut.http.HttpResponse;
 import io.micronaut.http.annotation.Controller;
 import io.micronaut.security.annotation.Secured;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.extern.log4j.Log4j2;
 import net.skydiverlabs.beater.controller.AbstractController;
+import net.skydiverlabs.beater.domain.request.RequestResult;
 import net.skydiverlabs.beater.inventory.controller.InventoryControllerV1;
 import net.skydiverlabs.beater.inventory.domain.InventoryDto;
 import net.skydiverlabs.beater.inventory.domain.InventoryItem;
@@ -36,44 +36,44 @@ public class InventoryControllerV1Impl extends AbstractController implements Inv
     }
 
     @Override
-    public HttpResponse<InventoryDto> find(@NotNull UUID id) {
+    public RequestResult<InventoryDto> find(@NotNull UUID id) {
         InventoryEntity inventory = this.inventoryFindService.find(id).orElseThrow(EntityNotFoundException::new);
-        return response(inventory, InventoryDto::of, HttpResponse::ok);
+        return successResult(inventory, InventoryDto::of);
     }
 
     @Override
-    public HttpResponse<InventoryDto> findByPlayer(@NotNull UUID playerId) {
+    public RequestResult<InventoryDto> findByPlayer(@NotNull UUID playerId) {
         InventoryEntity inventory = this.inventoryFindService.findByPlayer(playerId).orElseThrow(EntityNotFoundException::new);
-        return response(inventory, InventoryDto::of, HttpResponse::ok);
+        return successResult(inventory, InventoryDto::of);
     }
 
     @Override
-    public HttpResponse<InventoryItemDto> addItem(@NotNull UUID id, @NotNull String name, @NotNull Integer amount) {
+    public RequestResult<InventoryItemDto> addItem(@NotNull UUID id, @NotNull String name, @NotNull Integer amount) {
         InventoryItem inventoryItem = this.inventoryService.addItem(id, name, amount);
-        return response(inventoryItem, InventoryItemDto::of, HttpResponse::ok);
+        return successResult(inventoryItem, InventoryItemDto::of);
     }
 
     @Override
-    public HttpResponse<InventoryItemDto> removeItem(@NotNull UUID id, @NotNull String name) {
+    public RequestResult<InventoryItemDto> removeItem(@NotNull UUID id, @NotNull String name) {
         InventoryItem inventoryItem = this.inventoryService.removeItem(id, name);
-        return response(inventoryItem, InventoryItemDto::of, HttpResponse::ok);
+        return successResult(inventoryItem, InventoryItemDto::of);
     }
 
     @Override
-    public HttpResponse<InventoryItemDto> setItemAmount(@NotNull UUID id, @NotNull String name, @NotNull Integer amount) {
+    public RequestResult<InventoryItemDto> setItemAmount(@NotNull UUID id, @NotNull String name, @NotNull Integer amount) {
         this.inventoryService.setItemAmount(id, name, amount);
-        return HttpResponse.ok();
+        return emptySuccessResult();
     }
 
     @Override
-    public HttpResponse<InventorySlotDto> equip(@NotNull UUID id, @NotNull String name, @NotNull Integer slotIndex) {
+    public RequestResult<InventorySlotDto> equip(@NotNull UUID id, @NotNull String name, @NotNull Integer slotIndex) {
         this.inventoryService.equipItem(id, name, slotIndex);
-        return HttpResponse.ok();
+        return emptySuccessResult();
     }
 
     @Override
-    public HttpResponse<InventorySlotDto> unequipItem(@NotNull UUID id, @NotNull String name) {
+    public RequestResult<InventorySlotDto> unequipItem(@NotNull UUID id, @NotNull String name) {
         this.inventoryService.unequipItem(id, name);
-        return HttpResponse.ok();
+        return emptySuccessResult();
     }
 }

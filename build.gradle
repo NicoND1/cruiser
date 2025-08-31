@@ -5,7 +5,7 @@ plugins {
     id("io.micronaut.aot") version "4.5.0"
 }
 
-version = "0.1"
+version = "0.2"
 group = "net.skydiverlabs"
 
 repositories {
@@ -27,7 +27,7 @@ dependencies {
     annotationProcessor("org.projectlombok:lombok")
     compileOnly("org.projectlombok:lombok")
 
-    implementation("net.skydiverlabs:beater:0.1.7")
+    implementation("net.skydiverlabs:beater:0.2.0")
 
     annotationProcessor("io.micronaut.data:micronaut-data-processor")
     annotationProcessor("io.micronaut:micronaut-http-validation")

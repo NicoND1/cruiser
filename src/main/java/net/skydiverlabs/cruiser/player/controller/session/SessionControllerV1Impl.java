@@ -6,6 +6,7 @@ import io.micronaut.security.annotation.Secured;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityNotFoundException;
 import net.skydiverlabs.beater.controller.AbstractController;
+import net.skydiverlabs.beater.domain.request.RequestResult;
 import net.skydiverlabs.cruiser.player.domain.session.SessionDto;
 import net.skydiverlabs.cruiser.player.entity.session.SessionEntity;
 import net.skydiverlabs.cruiser.player.service.PlayerFindService;
@@ -33,37 +34,37 @@ public class SessionControllerV1Impl extends AbstractController implements Sessi
     }
 
     @Override
-    public HttpResponse<SessionDto> find(@NotNull UUID id) {
+    public RequestResult<SessionDto> find(@NotNull UUID id) {
         SessionEntity session = this.findService.findSession(id).orElseThrow(EntityNotFoundException::new);
-        return response(session, SessionDto::of, HttpResponse::ok);
+        return successResult(session, SessionDto::of);
     }
 
     @Override
-    public HttpResponse<SessionDto> find(@NotNull String token) {
+    public RequestResult<SessionDto> find(@NotNull String token) {
         SessionEntity session = this.findService.findSession(token).orElseThrow(EntityNotFoundException::new);
-        return response(session, SessionDto::of, HttpResponse::ok);
+        return successResult(session, SessionDto::of);
     }
 
     @Override
-    public HttpResponse<SessionDto> create(@NotNull UUID playerId) {
+    public RequestResult<SessionDto> create(@NotNull UUID playerId) {
         throw new UnsupportedOperationException(); // TODO: not possible anymore because matchmaking handles this
     }
 
     @Override
-    public HttpResponse<Void> ping(@NotNull String token) {
+    public RequestResult<Void> ping(@NotNull String token) {
         this.service.pingSession(token);
-        return HttpResponse.ok();
+        return emptySuccessResult();
     }
 
     @Override
-    public HttpResponse<Void> disband(@NotNull UUID id, boolean disconnected) {
+    public RequestResult<Void> disband(@NotNull UUID id, boolean disconnected) {
         this.service.disbandSession(id, disconnected);
-        return HttpResponse.ok();
+        return emptySuccessResult();
     }
 
     @Override
-    public HttpResponse<Void> confirm(@NotNull UUID id) {
+    public RequestResult<Void> confirm(@NotNull UUID id) {
         this.service.confirmConnection(id);
-        return HttpResponse.ok();
+        return emptySuccessResult();
     }
 }

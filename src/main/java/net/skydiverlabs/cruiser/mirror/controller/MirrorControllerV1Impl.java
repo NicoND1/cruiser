@@ -6,6 +6,7 @@ import io.micronaut.security.annotation.Secured;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityNotFoundException;
 import net.skydiverlabs.beater.controller.AbstractController;
+import net.skydiverlabs.beater.domain.request.RequestResult;
 import net.skydiverlabs.beater.mirror.domain.Mirror;
 import net.skydiverlabs.beater.mirror.domain.MirrorConnectionDto;
 import net.skydiverlabs.beater.mirror.domain.MirrorDto;
@@ -37,19 +38,19 @@ public class MirrorControllerV1Impl extends AbstractController implements Mirror
     }
 
     @Override
-    public HttpResponse<MirrorDto> authenticateServer(@NotNull MirrorConnectionDto connection) {
+    public RequestResult<MirrorDto> authenticateServer(@NotNull MirrorConnectionDto connection) {
         Mirror mirror = this.authenticateService.authenticateServer(connection);
-        return response(mirror, MirrorDto::of, HttpResponse::ok);
+        return successResult(mirror, MirrorDto::of);
     }
 
     @Override
-    public HttpResponse<Void> ping(@NotNull UUID mirrorId) {
+    public RequestResult<Void> ping(@NotNull UUID mirrorId) {
         this.pingService.ping(mirrorId, List.of());
-        return HttpResponse.ok();
+        return emptySuccessResult();
     }
 
     @Override
-    public HttpResponse<Boolean> authenticate(/*@Nullable MirrorConnectionDto connection,*/ String sessionToken) {
+    public RequestResult<Boolean> authenticate(/*@Nullable MirrorConnectionDto connection,*/ String sessionToken) {
         SessionEntity session = this.sessionFindService.findSession(sessionToken).orElseThrow(EntityNotFoundException::new);
         /*if (connection == null) {
             return HttpResponse.ok(true);
@@ -58,7 +59,6 @@ public class MirrorControllerV1Impl extends AbstractController implements Mirror
         if (!session.getMirrorConnection().matches(connection)) {
             return HttpResponse.ok(false);
         }*/
-
-        return HttpResponse.ok(true);
+        return successResult(true);
     }
 }

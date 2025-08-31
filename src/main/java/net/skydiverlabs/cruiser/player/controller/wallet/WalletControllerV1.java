@@ -1,55 +1,55 @@
 package net.skydiverlabs.cruiser.player.controller.wallet;
 
-import io.micronaut.http.HttpResponse;
+import io.micronaut.http.annotation.Body;
 import io.micronaut.http.annotation.Controller;
-import io.micronaut.security.annotation.Secured;
-import jakarta.inject.Inject;
-import jakarta.persistence.EntityNotFoundException;
-import net.skydiverlabs.beater.controller.AbstractController;
-import net.skydiverlabs.cruiser.player.domain.wallet.Transaction;
+import io.micronaut.http.annotation.Get;
+import io.micronaut.http.annotation.PathVariable;
+import io.micronaut.http.annotation.Post;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import net.skydiverlabs.beater.domain.request.RequestResult;
 import net.skydiverlabs.cruiser.player.domain.wallet.TransactionDto;
 import net.skydiverlabs.cruiser.player.domain.wallet.TransactionRequest;
 import net.skydiverlabs.cruiser.player.domain.wallet.WalletDto;
-import net.skydiverlabs.cruiser.player.entity.wallet.WalletEntity;
-import net.skydiverlabs.cruiser.player.service.wallet.WalletFindService;
-import net.skydiverlabs.cruiser.player.service.wallet.WalletService;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.UUID;
 
 @Controller("/wallet")
-@Secured("ROLE_API")
-public class WalletControllerV1 extends AbstractController implements WalletController {
-    private final WalletFindService walletFindService;
-    private final WalletService walletService;
+public interface WalletControllerV1 {
+    @Get("/{id}")
+    @Operation(summary = "Finds a wallet by ID")
+    @ApiResponse(content = @Content(mediaType = "application/json", schema = @Schema(implementation = WalletDto.class)))
+    @ApiResponse(
+        responseCode = "404",
+        description = "Wallet not found"
+    )
+    RequestResult<WalletDto> find(
+        @NotNull @PathVariable UUID id
+    );
 
-    @Inject
-    public WalletControllerV1(WalletFindService walletFindService, WalletService walletService) {
-        this.walletService = walletService;
-        this.walletFindService = walletFindService;
-    }
+    @Get("/player/{id}")
+    @Operation(summary = "Finds a wallet by Player ID")
+    @ApiResponse(content = @Content(mediaType = "application/json", schema = @Schema(implementation = WalletDto.class)))
+    @ApiResponse(
+        responseCode = "404",
+        description = "Wallet not found"
+    )
+    RequestResult<WalletDto> findByPlayer(
+        @NotNull @PathVariable UUID id
+    );
 
-    @Override
-    public HttpResponse<WalletDto> find(@NotNull UUID id) {
-        WalletEntity walletEntity = this.walletFindService.find(id).orElseThrow(EntityNotFoundException::new);
-        return response(walletEntity, WalletDto::of, HttpResponse::ok);
-    }
-
-    @Override
-    public HttpResponse<WalletDto> findByPlayer(@NotNull UUID id) {
-        WalletEntity walletEntity = this.walletFindService.findByPlayer(id).orElseThrow(EntityNotFoundException::new);
-        return response(walletEntity, WalletDto::of, HttpResponse::ok);
-    }
-
-    @Override
-    public HttpResponse<TransactionDto> create(@NotNull TransactionRequest request) {
-        Transaction transaction = this.walletService.newTransaction(
-            request.getWalletId(),
-            request.getReference(),
-            request.getCurrencyName(),
-            request.getAmount(),
-            request.getCause()
-        );
-        return response(transaction, TransactionDto::of, HttpResponse::ok);
-    }
+    @Post
+    @Operation(summary = "Creates a new transaction")
+    @ApiResponse(content = @Content(mediaType = "application/json", schema = @Schema(implementation = TransactionDto.class)))
+    @ApiResponse(
+        responseCode = "412",
+        description = "Insufficient account coverage"
+    )
+    RequestResult<TransactionDto> create(
+        @NotNull @Body @Parameter(description = "The parameters to create a new transaction") TransactionRequest request
+    );
 }

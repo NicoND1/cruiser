@@ -1,7 +1,5 @@
 package net.skydiverlabs.cruiser.inventory.controller;
 
-import io.micronaut.http.HttpResponse;
-import io.micronaut.http.MediaType;
 import io.micronaut.http.annotation.Controller;
 import io.micronaut.http.multipart.CompletedFileUpload;
 import io.micronaut.security.annotation.Secured;
@@ -9,11 +7,13 @@ import jakarta.inject.Inject;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.extern.log4j.Log4j2;
 import net.skydiverlabs.beater.controller.AbstractController;
+import net.skydiverlabs.beater.domain.request.RequestResult;
 import net.skydiverlabs.beater.inventory.controller.ItemControllerV1;
 import net.skydiverlabs.beater.inventory.domain.AddItemRequest;
 import net.skydiverlabs.beater.inventory.domain.Item;
 import net.skydiverlabs.beater.inventory.domain.ItemDto;
 import net.skydiverlabs.beater.inventory.domain.ItemStat;
+import net.skydiverlabs.beater.inventory.domain.exception.ItemImageUploadException;
 import net.skydiverlabs.cruiser.inventory.entity.ItemEntity;
 import net.skydiverlabs.cruiser.inventory.service.InventoryFindService;
 import net.skydiverlabs.cruiser.inventory.service.ItemFindService;
@@ -42,42 +42,42 @@ public class ItemControllerV1Impl extends AbstractController implements ItemCont
     }
 
     @Override
-    public HttpResponse<List<ItemDto>> getAllItems() {
-        return HttpResponse.ok(this.inventoryFindService.getAllItems().stream()
+    public RequestResult<List<ItemDto>> getAllItems() {
+        return successResult(this.inventoryFindService.getAllItems().stream()
             .map(ItemDto::of)
             .toList());
     }
 
     @Override
-    public HttpResponse<?> uploadItemImage(@NotNull String unityName, CompletedFileUpload imageUpload) {
+    public RequestResult<?> uploadItemImage(@NotNull String unityName, CompletedFileUpload imageUpload) {
         try {
             this.itemService.setImageData(unityName, imageUpload.getBytes());
-            return HttpResponse.ok();
+            return emptySuccessResult();
         } catch (IOException e) {
             log.error("Failed to upload item image", e);
-            return HttpResponse.badRequest("Image upload failed");
+            throw new ItemImageUploadException(e, unityName);
         }
     }
 
     @Override
-    public HttpResponse<byte[]> getItemImage(@NotNull String unityName) {
+    public byte[] getItemImage(@NotNull String unityName) {
         ItemEntity item = this.itemFindService.findByUnityName(unityName).orElseThrow(EntityNotFoundException::new);
-        return HttpResponse.ok(item.getImageData()).contentType(MediaType.IMAGE_PNG);
+        return item.getImageData();
     }
 
     @Override
-    public HttpResponse<ItemDto> addItem(@NotNull String unityName, @NotNull AddItemRequest addRequest) {
+    public RequestResult<ItemDto> addItem(@NotNull String unityName, @NotNull AddItemRequest addRequest) {
         Item item = this.itemService.addItem(
             unityName,
             addRequest.getName(), addRequest.getDescription(),
             addRequest.getStats().stream().map(ItemStat.class::cast).toList()
         );
-        return response(item, ItemDto::of, HttpResponse::ok);
+        return successResult(item, ItemDto::of);
     }
 
     @Override
-    public HttpResponse<ItemDto> deleteItem(@NotNull String unityName) {
+    public RequestResult<ItemDto> deleteItem(@NotNull String unityName) {
         Item item = this.itemService.removeItem(unityName);
-        return response(item, ItemDto::of, HttpResponse::ok);
+        return successResult(item, ItemDto::of);
     }
 }

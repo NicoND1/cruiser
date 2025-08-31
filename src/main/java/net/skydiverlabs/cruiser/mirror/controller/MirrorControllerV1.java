@@ -1,6 +1,5 @@
 package net.skydiverlabs.cruiser.mirror.controller;
 
-import io.micronaut.http.HttpResponse;
 import io.micronaut.http.annotation.Body;
 import io.micronaut.http.annotation.Header;
 import io.micronaut.http.annotation.Post;
@@ -10,6 +9,7 @@ import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import net.skydiverlabs.beater.domain.request.RequestResult;
 import net.skydiverlabs.beater.mirror.domain.MirrorConnectionDto;
 import net.skydiverlabs.beater.mirror.domain.MirrorDto;
 import org.jetbrains.annotations.NotNull;
@@ -24,7 +24,7 @@ public interface MirrorControllerV1 {
     @Transactional
     @Operation(summary = "Authenticate the server to be able to ping periodically")
     @ApiResponse(content = @Content(mediaType = "application/json", schema = @Schema(implementation = MirrorDto.class)))
-    HttpResponse<MirrorDto> authenticateServer(
+    RequestResult<MirrorDto> authenticateServer(
         @NotNull @Body @Parameter(
             description = "Mirror connection info",
             schema = @Schema(implementation = MirrorConnectionDto.class)
@@ -34,14 +34,14 @@ public interface MirrorControllerV1 {
     @Post("/server/ping")
     @Transactional
     @Operation(summary = "Ping the server to update availability")
-    HttpResponse<Void> ping(
+    RequestResult<Void> ping(
         @NotNull @Header("Mirror-Id") @Parameter(description = "Id of the pinging mirror") UUID mirrorId
     );
 
     @Post("/client/authenticate")
     @Transactional
     @Operation(summary = "Authenticate the client to verify a session action")
-    HttpResponse<Boolean> authenticate(
+    RequestResult<Boolean> authenticate(
         /*@Nullable @Network @Parameter(
             description = "Optional mirror connection info to verify with the session's mirror",
             schema = @Schema(implementation = MirrorConnectionDto.class)

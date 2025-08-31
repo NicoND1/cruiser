@@ -11,6 +11,7 @@ import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import net.skydiverlabs.beater.domain.request.RequestResult;
 import net.skydiverlabs.cruiser.player.domain.session.SessionDto;
 import org.jetbrains.annotations.NotNull;
 
@@ -27,7 +28,7 @@ public interface SessionControllerV1 {
         responseCode = "404",
         description = "Session not found"
     )
-    HttpResponse<SessionDto> find(
+    RequestResult<SessionDto> find(
         @NotNull @PathVariable UUID id
     );
 
@@ -38,7 +39,7 @@ public interface SessionControllerV1 {
         responseCode = "404",
         description = "Session not found"
     )
-    HttpResponse<SessionDto> find(
+    RequestResult<SessionDto> find(
         @NotNull @PathVariable String token
     );
 
@@ -57,7 +58,7 @@ public interface SessionControllerV1 {
         responseCode = "417",
         description = "No joinable mirror found"
     )
-    HttpResponse<SessionDto> create(
+    RequestResult<SessionDto> create(
         @NotNull @Body UUID playerId
     );
 
@@ -71,7 +72,7 @@ public interface SessionControllerV1 {
         responseCode = "404",
         description = "Session not found"
     )
-    HttpResponse<Void> ping(
+    RequestResult<Void> ping(
         @NotNull @PathVariable String token
     );
 
@@ -85,7 +86,7 @@ public interface SessionControllerV1 {
         responseCode = "404",
         description = "Session not found"
     )
-    HttpResponse<Void> disband(
+    RequestResult<Void> disband(
         @NotNull @PathVariable UUID id,
         @Body("false") @Parameter(description = "Whether the player disconnected or timed out") boolean disconnected
     );
@@ -104,7 +105,7 @@ public interface SessionControllerV1 {
         responseCode = "417",
         description = "Session is not in the expected state (INITIATED)"
     )
-    HttpResponse<Void> confirm(
+    RequestResult<Void> confirm(
         @NotNull @PathVariable UUID id
     );
 }

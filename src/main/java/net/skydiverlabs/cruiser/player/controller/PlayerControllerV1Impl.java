@@ -1,12 +1,12 @@
 package net.skydiverlabs.cruiser.player.controller;
 
-import io.micronaut.http.HttpResponse;
 import io.micronaut.http.annotation.Controller;
 import io.micronaut.security.annotation.Secured;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.extern.log4j.Log4j2;
 import net.skydiverlabs.beater.controller.AbstractController;
+import net.skydiverlabs.beater.domain.request.RequestResult;
 import net.skydiverlabs.beater.player.controller.PlayerControllerV1;
 import net.skydiverlabs.beater.player.domain.Player;
 import net.skydiverlabs.beater.player.domain.PlayerDto;
@@ -34,20 +34,20 @@ public class PlayerControllerV1Impl extends AbstractController implements Player
     }
 
     @Override
-    public HttpResponse<PlayerDto> find(@NotNull UUID id) {
+    public RequestResult<PlayerDto> find(@NotNull UUID id) {
         PlayerEntity playerEntity = this.findService.find(id).orElseThrow(EntityNotFoundException::new);
-        return response(playerEntity, PlayerDto::of, HttpResponse::ok);
+        return successResult(playerEntity, PlayerDto::of);
     }
 
     @Override
-    public HttpResponse<PlayerDto> find(@NotNull String name) {
+    public RequestResult<PlayerDto> find(@NotNull String name) {
         PlayerEntity playerEntity = this.findService.find(name).orElseThrow(EntityNotFoundException::new);
-        return response(playerEntity, PlayerDto::of, HttpResponse::ok);
+        return successResult(playerEntity, PlayerDto::of);
     }
 
     @Override
-    public HttpResponse<PlayerDto> create(@NotNull String name) {
+    public RequestResult<PlayerDto> create(@NotNull String name) {
         Player player = this.service.create(name);
-        return response(player, PlayerDto::of, HttpResponse::created);
+        return successResult(player, PlayerDto::of);
     }
 }
