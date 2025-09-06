@@ -10,6 +10,7 @@ import net.skydiverlabs.cruiser.mirror.entity.MirrorRepository;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Collection;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -61,8 +62,15 @@ public class MirrorFindServiceV1 implements MirrorFindService {
     }
 
     @Override
-    public @NotNull Collection<Mirror> getMirrors() {
+    public @NotNull Collection<Mirror> findAllMirrors() {
         return this.mirrorRepository.findAll().stream()
+            .map(Mirror.class::cast)
+            .toList();
+    }
+
+    @Override
+    public @NotNull Collection<Mirror> findAllActiveMirrors() {
+        return this.mirrorRepository.findByActiveTrue().stream()
             .map(Mirror.class::cast)
             .toList();
     }

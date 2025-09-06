@@ -16,5 +16,7 @@ public interface MirrorFindService extends FindService<Mirror> {
 
     @NotNull Optional<Mirror> findEmptyMirror();
 
-    @NotNull Collection<Mirror> getMirrors();
+    @NotNull Collection<Mirror> findAllMirrors();
+
+    @NotNull Collection<Mirror> findAllActiveMirrors();
 }
