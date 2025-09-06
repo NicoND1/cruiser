@@ -12,6 +12,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import net.skydiverlabs.beater.domain.request.RequestResult;
 import net.skydiverlabs.beater.mirror.domain.MirrorConnectionDto;
 import net.skydiverlabs.beater.mirror.domain.MirrorDto;
+import net.skydiverlabs.cruiser.mirror.domain.ClientAuthenticateResponse;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.UUID;
@@ -41,7 +42,7 @@ public interface MirrorControllerV1 {
     @Post("/client/authenticate")
     @Transactional
     @Operation(summary = "Authenticate the client to verify a session action")
-    RequestResult<Boolean> authenticate(
+    RequestResult<ClientAuthenticateResponse> authenticate(
         /*@Nullable @Network @Parameter(
             description = "Optional mirror connection info to verify with the session's mirror",
             schema = @Schema(implementation = MirrorConnectionDto.class)

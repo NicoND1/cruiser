@@ -10,6 +10,7 @@ import net.skydiverlabs.beater.domain.request.RequestResult;
 import net.skydiverlabs.beater.mirror.domain.Mirror;
 import net.skydiverlabs.beater.mirror.domain.MirrorConnectionDto;
 import net.skydiverlabs.beater.mirror.domain.MirrorDto;
+import net.skydiverlabs.cruiser.mirror.domain.ClientAuthenticateResponse;
 import net.skydiverlabs.cruiser.mirror.service.MirrorAuthenticateService;
 import net.skydiverlabs.cruiser.mirror.service.MirrorPingService;
 import net.skydiverlabs.cruiser.player.entity.session.SessionEntity;
@@ -50,7 +51,7 @@ public class MirrorControllerV1Impl extends AbstractController implements Mirror
     }
 
     @Override
-    public RequestResult<Boolean> authenticate(/*@Nullable MirrorConnectionDto connection,*/ String sessionToken) {
+    public RequestResult<ClientAuthenticateResponse> authenticate(/*@Nullable MirrorConnectionDto connection,*/ String sessionToken) {
         SessionEntity session = this.sessionFindService.findSession(sessionToken).orElseThrow(EntityNotFoundException::new);
         /*if (connection == null) {
             return HttpResponse.ok(true);
@@ -59,6 +60,6 @@ public class MirrorControllerV1Impl extends AbstractController implements Mirror
         if (!session.getMirrorConnection().matches(connection)) {
             return HttpResponse.ok(false);
         }*/
-        return successResult(true);
+        return successResult(new ClientAuthenticateResponse(true, false));
     }
 }
